@@ -13,7 +13,7 @@ import type { JobApplication } from '@/lib/types';
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
   applied: { label: 'Under Review', color: 'text-blue-700', bg: 'bg-blue-100', icon: Clock },
   interview_scheduled: { label: 'Interview Scheduled', color: 'text-amber-700', bg: 'bg-amber-100', icon: CalendarClock },
-  hired: { label: 'Hired', color: 'text-green-700', bg: 'bg-green-100', icon: CheckCircle2 },
+  hired: { label: 'Hired', color: 'text-sky-700', bg: 'bg-sky-100', icon: CheckCircle2 },
   rejected: { label: 'Not Selected', color: 'text-red-700', bg: 'bg-red-100', icon: XCircle },
 };
 
@@ -52,7 +52,7 @@ export default function AgentMyApplications() {
   }, [currentUser]);
 
   if (loading) {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
 
   if (error) {
@@ -73,7 +73,7 @@ export default function AgentMyApplications() {
           <h2 className="text-xl font-bold text-gray-900">My Applications</h2>
           <p className="text-sm text-gray-500 mt-1">{applications.length} application{applications.length !== 1 ? 's' : ''} submitted</p>
         </div>
-        <Button size="sm" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
+        <Button size="sm" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
           Browse More Jobs <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
         </Button>
       </div>
@@ -83,7 +83,7 @@ export default function AgentMyApplications() {
           <ClipboardList className="h-12 w-12 text-gray-300 mx-auto mb-3" />
           <p className="text-sm font-medium text-gray-700 mb-1">No applications yet</p>
           <p className="text-xs text-gray-500 mb-4">Apply for jobs from your dashboard to see them here.</p>
-          <Button size="sm" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
+          <Button size="sm" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
             Browse Jobs
           </Button>
         </CardContent></Card>
@@ -106,7 +106,7 @@ export default function AgentMyApplications() {
                       <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-500 flex-wrap">
                         {app.jobPost?.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{app.jobPost.location}</span>}
                         {app.jobPost?.hourlyRate != null && app.jobPost.hourlyRate > 0 && (
-                          <span className="flex items-center gap-1 text-[#16A34A] font-semibold"><DollarSign className="h-3 w-3" />{app.jobPost.hourlyRate.toFixed(2)}/hr</span>
+                          <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold"><DollarSign className="h-3 w-3" />{app.jobPost.hourlyRate.toFixed(2)}/hr</span>
                         )}
                         <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{PAY_FREQ_TEXT[app.jobPost?.payFrequency || 'bi-weekly'] || 'Paid bi-weekly'}</span>
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" />Applied {new Date(app.createdAt).toLocaleDateString()}</span>

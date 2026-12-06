@@ -38,7 +38,7 @@ const ROLE_COLORS: Record<string, string> = {
 const VERIF_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
   unverified: { label: 'Not Verified', color: 'text-gray-700', bg: 'bg-gray-100', icon: XIcon },
   pending: { label: 'Pending', color: 'text-amber-700', bg: 'bg-amber-100', icon: Clock },
-  verified: { label: 'Verified', color: 'text-green-700', bg: 'bg-green-100', icon: CheckCircle2 },
+  verified: { label: 'Verified', color: 'text-sky-700', bg: 'bg-sky-100', icon: CheckCircle2 },
   rejected: { label: 'Rejected', color: 'text-red-700', bg: 'bg-red-100', icon: XCircle },
 };
 
@@ -177,7 +177,7 @@ export default function AdminUsers() {
     finally { setReviewLoading(false); }
   };
 
-  if (loading) return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   if (error) return (
     <Card className="border-red-200 bg-red-50/50"><CardContent className="p-8 text-center">
       <AlertCircle className="h-10 w-10 text-red-400 mx-auto mb-3" />
@@ -216,14 +216,14 @@ export default function AdminUsers() {
                     <button onClick={() => setProfileUserId(u.id)} className="cursor-pointer rounded-full">
                       <Avatar className="h-10 w-10">
                         {u.avatar && <AvatarImage src={u.avatar} alt={u.name} />}
-                        <AvatarFallback className="bg-[#16A34A] text-white text-xs font-bold">
+                        <AvatarFallback className="bg-[#0EA5E9] text-white text-xs font-bold">
                           {u.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'U'}
                         </AvatarFallback>
                       </Avatar>
                     </button>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <button onClick={() => setProfileUserId(u.id)} className="text-sm font-semibold text-gray-900 truncate hover:text-[#16A34A] hover:underline cursor-pointer">{u.name}</button>
+                        <button onClick={() => setProfileUserId(u.id)} className="text-sm font-semibold text-gray-900 truncate hover:text-[#0EA5E9] hover:underline cursor-pointer">{u.name}</button>
                         <Badge variant="secondary" className={`text-[10px] uppercase ${ROLE_COLORS[u.role] || 'bg-gray-100'}`}>{u.role}</Badge>
                         <Badge variant="secondary" className={`text-[10px] uppercase ${vc.bg} ${vc.color}`}>
                           <VIcon className="h-3 w-3 mr-0.5" /> {vc.label}
@@ -238,7 +238,7 @@ export default function AdminUsers() {
                     </div>
                     <div className="flex items-center gap-2">
                       {u.idVerificationStatus === 'pending' && (
-                        <Button size="sm" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => openReview(u)}>
+                        <Button size="sm" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => openReview(u)}>
                           <ShieldCheck className="h-3.5 w-3.5 mr-1" /> Review ID
                         </Button>
                       )}
@@ -310,7 +310,7 @@ export default function AdminUsers() {
                 </div>
               ) : (
                 <div className="flex items-center justify-center py-8">
-                  <div className="animate-spin h-6 w-6 border-2 border-green-500 border-t-transparent rounded-full" />
+                  <div className="animate-spin h-6 w-6 border-2 border-sky-500 border-t-transparent rounded-full" />
                 </div>
               )}
 
@@ -321,7 +321,7 @@ export default function AdminUsers() {
                     <Textarea value={rejectNotes} onChange={e => setRejectNotes(e.target.value)} rows={2} placeholder="e.g. The photo is blurry. Please retake with better lighting." />
                   </div>
                   <div className="flex gap-2">
-                    <Button className="flex-1 bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={handleApprove} disabled={reviewLoading}>
+                    <Button className="flex-1 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={handleApprove} disabled={reviewLoading}>
                       <CheckCircle2 className="h-4 w-4 mr-2" /> Approve
                     </Button>
                     <Button variant="outline" className="flex-1 text-red-600 border-red-300 hover:bg-red-50" onClick={handleReject} disabled={reviewLoading}>

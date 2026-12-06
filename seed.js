@@ -8,7 +8,7 @@ async function main() {
   console.log('Resetting admin password...');
   const hashedPassword = await bcrypt.hash('Admin123!', 12);
   await prisma.user.update({
-    where: { email: 'admin@gigsolutions.com' },
+    where: { email: 'admin@linkone.cc' },
     data: { password: hashedPassword },
   });
   console.log('  Admin password reset to: Admin123!');
@@ -183,7 +183,7 @@ async function main() {
   }
 
   console.log('\n=== Seed complete ===');
-  console.log('Admin login: admin@gigsolutions.com / Admin123!');
+  console.log('Admin login: admin@linkone.cc / Admin123!');
   console.log('Agent login: testagent@test.com / Admin123!');
 }
 

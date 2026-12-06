@@ -119,8 +119,8 @@ export default function CareersPage() {
   const shareJob = async (job: JobPost) => {
     const url = `${window.location.origin}/?job=${job.id}#careers`;
     const shareData = {
-      title: job.jobTitle + ' — Gig Solutions',
-      text: 'Check out this remote job: ' + job.jobTitle + ' at Gig Solutions',
+      title: job.jobTitle + ' — LinkOne CC',
+      text: 'Check out this remote job: ' + job.jobTitle + ' at LinkOne CC',
       url,
     };
     try {
@@ -147,12 +147,12 @@ export default function CareersPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
             <motion.span variants={fadeUp} transition={{ duration: 0.5 }}
-              className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#16A34A]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#16A34A]">
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#0EA5E9]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">
               <Sparkles className="h-3.5 w-3.5" /> Open Positions
             </motion.span>
             <motion.h1 variants={fadeUp} transition={{ duration: 0.5 }}
               className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Find Your Next <span className="text-[#16A34A]">Remote Job</span>
+              Find Your Next <span className="text-[#0EA5E9]">Remote Job</span>
             </motion.h1>
             <motion.p variants={fadeUp} transition={{ duration: 0.5 }}
               className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
@@ -184,7 +184,7 @@ export default function CareersPage() {
                   onClick={() => setCategoryFilter(cat)}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                     categoryFilter === cat
-                      ? 'bg-[#16A34A] text-white'
+                      ? 'bg-[#0EA5E9] text-white'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
@@ -200,7 +200,7 @@ export default function CareersPage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="h-8 w-8 text-[#16A34A] animate-spin mb-3" />
+            <Loader2 className="h-8 w-8 text-[#0EA5E9] animate-spin mb-3" />
             <p className="text-sm text-gray-500">Loading open positions...</p>
           </div>
         ) : error ? (
@@ -251,7 +251,7 @@ export default function CareersPage() {
                       </div>
                       <button
                         onClick={() => shareJob(job)}
-                        className="p-1.5 rounded-md text-gray-400 hover:bg-gray-100 hover:text-[#16A34A] transition-colors"
+                        className="p-1.5 rounded-md text-gray-400 hover:bg-gray-100 hover:text-[#0EA5E9] transition-colors"
                         title="Share job"
                       >
                         <Share2 className="h-4 w-4" />
@@ -263,7 +263,7 @@ export default function CareersPage() {
                         <MapPin className="h-3.5 w-3.5" />{job.location || 'Remote'}
                       </span>
                       {job.hourlyRate > 0 && (
-                        <span className="flex items-center gap-1 text-[#16A34A] font-semibold">
+                        <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold">
                           <DollarSign className="h-3.5 w-3.5" />{job.hourlyRate.toFixed(2)}/hr
                         </span>
                       )}
@@ -285,7 +285,7 @@ export default function CareersPage() {
                     <div className="flex items-center gap-2 mt-4 pt-4 border-t">
                       <Button
                         size="sm"
-                        className="flex-1 bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+                        className="flex-1 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                         onClick={() => handleApply(job)}
                       >
                         Apply Now <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
@@ -306,7 +306,7 @@ export default function CareersPage() {
                         onClick={() => copyJobLink(job)}
                         title="Copy link"
                       >
-                        {copiedId === job.id ? <CheckCircle className="h-4 w-4 text-[#16A34A]" /> : <Copy className="h-4 w-4" />}
+                        {copiedId === job.id ? <CheckCircle className="h-4 w-4 text-[#0EA5E9]" /> : <Copy className="h-4 w-4" />}
                       </Button>
                     </div>
                   </CardContent>
@@ -334,7 +334,7 @@ export default function CareersPage() {
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <span className="flex items-center gap-1.5 text-gray-600"><MapPin className="h-4 w-4 text-gray-400" />{selectedJob.location || 'Remote'}</span>
                 {selectedJob.hourlyRate > 0 && (
-                  <span className="flex items-center gap-1.5 text-[#16A34A] font-semibold">
+                  <span className="flex items-center gap-1.5 text-[#0EA5E9] font-semibold">
                     <DollarSign className="h-4 w-4" />{selectedJob.hourlyRate.toFixed(2)}/hr
                   </span>
                 )}
@@ -358,7 +358,7 @@ export default function CareersPage() {
                   <ul className="space-y-2">
                     {selectedJob.requirements.map((r, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                        <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0 mt-0.5" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -387,7 +387,7 @@ export default function CareersPage() {
 
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button
-                  className="flex-1 bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+                  className="flex-1 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                   onClick={() => { handleApply(selectedJob); setSelectedJob(null); }}
                 >
                   Apply Now <ArrowRight className="h-4 w-4 ml-2" />
@@ -402,7 +402,7 @@ export default function CareersPage() {
                   variant="ghost"
                   onClick={() => copyJobLink(selectedJob)}
                 >
-                  {copiedId === selectedJob.id ? <><CheckCircle className="h-4 w-4 mr-2 text-[#16A34A]" /> Copied</> : <><Copy className="h-4 w-4 mr-2" /> Copy Link</>}
+                  {copiedId === selectedJob.id ? <><CheckCircle className="h-4 w-4 mr-2 text-[#0EA5E9]" /> Copied</> : <><Copy className="h-4 w-4 mr-2" /> Copy Link</>}
                 </Button>
               </div>
             </div>
@@ -421,7 +421,7 @@ export default function CareersPage() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {!isAuthenticated && (
-              <Button size="lg" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+              <Button size="lg" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                 onClick={() => navigateTo('register-agent')}>
                 Create Free Account <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

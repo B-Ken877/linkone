@@ -91,7 +91,7 @@ export async function POST(
         message: content.trim().slice(0, 100),
         type: 'support_ticket',
         pushBody: content.trim().slice(0, 100),
-        pushUrl: 'https://gigsolutions.app/#tickets',
+        pushUrl: 'https://linkone.cc/#tickets',
       });
     } else if (isAssigned && ticket.userId) {
       // Support agent replied -> notify user
@@ -101,7 +101,7 @@ export async function POST(
         message: content.trim().slice(0, 100),
         type: 'support_ticket',
         pushBody: 'Support Agent replied to your ticket',
-        pushUrl: 'https://gigsolutions.app/#support',
+        pushUrl: 'https://linkone.cc/#support',
       });
     }
 

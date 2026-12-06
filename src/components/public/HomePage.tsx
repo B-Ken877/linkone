@@ -37,7 +37,7 @@ const SERVICE_AREAS = [
 
 const TESTIMONIALS = [
   {
-    quote: "Gig Solutions gave me my first remote job. I took the assessment, got hired within a week, and now I work from home in Port-au-Prince earning in USD.",
+    quote: "LinkOne CC gave me my first remote job. I took the assessment, got hired within a week, and now I work from home in Port-au-Prince earning in USD.",
     name: 'Nathalie Pierre',
     role: 'Customer Support Agent',
     image: '/images/testimonial-woman1.png',
@@ -68,20 +68,20 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
             <motion.span variants={fadeUp} transition={{ duration: 0.5 }}
-              className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#16A34A]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#16A34A]">
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#0EA5E9]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">
               <Sparkles className="h-3.5 w-3.5" /> Remote Jobs, Real Careers
             </motion.span>
             <motion.h1 variants={fadeUp} transition={{ duration: 0.5 }}
               className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Your Remote Career <span className="text-[#16A34A]">Starts Here</span>
+              Your Remote Career <span className="text-[#0EA5E9]">Starts Here</span>
             </motion.h1>
             <motion.p variants={fadeUp} transition={{ duration: 0.5 }}
               className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
-              Gig Solutions connects skilled agents across the Caribbean with remote job opportunities.
+              LinkOne CC connects skilled agents across the Caribbean with remote job opportunities.
               Browse open positions, pass a quick assessment, and start working from home — all in one place.
             </motion.p>
             <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="mt-8 flex flex-wrap gap-4">
-              <Button size="lg" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+              <Button size="lg" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                 onClick={() => navigateTo('careers')}>
                 Browse Jobs <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -104,7 +104,7 @@ export default function HomePage() {
           {STATS.map((s) => (
             <motion.div key={s.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               className="rounded-xl border bg-white p-6 text-center shadow-lg">
-              <p className="text-3xl font-bold text-[#16A34A]">{s.value}</p>
+              <p className="text-3xl font-bold text-[#0EA5E9]">{s.value}</p>
               <p className="mt-1 text-sm text-gray-500">{s.label}</p>
             </motion.div>
           ))}
@@ -115,9 +115,9 @@ export default function HomePage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">How It Works</motion.span>
+            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">How It Works</motion.span>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Simple. Direct. <span className="text-[#16A34A]">Effective.</span>
+              Simple. Direct. <span className="text-[#0EA5E9]">Effective.</span>
             </motion.h2>
             <motion.p variants={fadeUp} className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
               No recruiters, no lengthy screening processes. Just a straightforward path from sign-up to your first paycheck.
@@ -130,8 +130,8 @@ export default function HomePage() {
               return (
                 <motion.div key={item.step} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
                   className="relative text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#16A34A]/10">
-                    <Icon className="h-8 w-8 text-[#16A34A]" />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0EA5E9]/10">
+                    <Icon className="h-8 w-8 text-[#0EA5E9]" />
                   </div>
                   <span className="absolute top-0 right-1/2 translate-x-8 text-6xl font-black text-gray-100">{item.step}</span>
                   <h3 className="text-lg font-semibold">{item.title}</h3>
@@ -147,9 +147,9 @@ export default function HomePage() {
       <section className="bg-gray-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">Service Areas</motion.span>
+            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">Service Areas</motion.span>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Roles We <span className="text-[#16A34A]">Hire For</span>
+              Roles We <span className="text-[#0EA5E9]">Hire For</span>
             </motion.h2>
           </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -158,8 +158,8 @@ export default function HomePage() {
               return (
                 <motion.div key={s.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
                   className="rounded-xl border bg-white p-6 hover:shadow-lg transition-shadow">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#16A34A]/10">
-                    <Icon className="h-6 w-6 text-[#16A34A]" />
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#0EA5E9]/10">
+                    <Icon className="h-6 w-6 text-[#0EA5E9]" />
                   </div>
                   <h3 className="text-base font-semibold">{s.title}</h3>
                   <p className="mt-1 text-sm text-gray-500">{s.desc}</p>
@@ -175,9 +175,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <span className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">For Agents</span>
+              <span className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">For Agents</span>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Your Skills Deserve <span className="text-[#16A34A]">Real Opportunities</span>
+                Your Skills Deserve <span className="text-[#0EA5E9]">Real Opportunities</span>
               </h2>
               <p className="mt-4 text-gray-600 leading-relaxed">
                 Create your free account, browse open positions, and apply with a quick skills assessment.
@@ -191,16 +191,16 @@ export default function HomePage() {
                   'See your placements and next payday in your dashboard',
                 ].map(t => (
                   <li key={t} className="flex items-center gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />{t}
+                    <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0" />{t}
                   </li>
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+                <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                   onClick={() => navigateTo('register-agent')}>
                   Create Free Account <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <Button variant="outline" className="border-[#16A34A]/40 text-[#16A34A] hover:bg-[#16A34A]/10"
+                <Button variant="outline" className="border-[#0EA5E9]/40 text-[#0EA5E9] hover:bg-[#0EA5E9]/10"
                   onClick={() => navigateTo('careers')}>
                   Browse Jobs
                 </Button>
@@ -218,16 +218,16 @@ export default function HomePage() {
       <section className="bg-gray-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">Testimonials</motion.span>
+            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">Testimonials</motion.span>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Trusted by <span className="text-[#16A34A]">Agents Like You</span>
+              Trusted by <span className="text-[#0EA5E9]">Agents Like You</span>
             </motion.h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {TESTIMONIALS.map((t) => (
               <motion.div key={t.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
                 className="rounded-xl border bg-white p-6 hover:shadow-lg transition-shadow">
-                <Quote className="h-8 w-8 text-[#16A34A]/20 mb-4" />
+                <Quote className="h-8 w-8 text-[#0EA5E9]/20 mb-4" />
                 <p className="text-sm text-gray-600 leading-relaxed italic">{t.quote}</p>
                 <div className="mt-6 flex items-center gap-3">
                   <img src={t.image} alt={t.name} className="h-10 w-10 rounded-full object-cover" />
@@ -242,14 +242,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Gig Solutions Academy ── */}
+      {/* ── LinkOne CC Academy ── */}
       <section className="py-20 sm:py-28 bg-gray-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div variants={fadeUp}>
-              <span className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">Gig Solutions Academy</span>
+              <span className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">LinkOne CC Academy</span>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                From Call Center Agent to <span className="text-[#16A34A]">Professional Translator</span>
+                From Call Center Agent to <span className="text-[#0EA5E9]">Professional Translator</span>
               </h2>
               <p className="mt-4 text-gray-600 leading-relaxed">
                 You already have the communication skills. You already handle multilingual conversations daily.
@@ -264,12 +264,12 @@ export default function HomePage() {
                   'Insider tips to pass certification exams on your first attempt',
                 ].map(t => (
                   <li key={t} className="flex items-center gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />{t}
+                    <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0" />{t}
                   </li>
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+                <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
                   onClick={() => navigateTo('academy')}>
                   Explore the Academy <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -293,7 +293,7 @@ export default function HomePage() {
             Browse our open positions or create a free account to apply. Your next remote job is just a few clicks away.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+            <Button size="lg" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
               onClick={() => navigateTo('careers')}>
               Browse Jobs <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

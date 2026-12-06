@@ -175,7 +175,7 @@ export default function AgentDashboard() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
   if (error) {
     return (
@@ -195,7 +195,7 @@ export default function AgentDashboard() {
 
   const quickActions = [
     { label: 'My Work', desc: activePlacements.length + ' active placement' + (activePlacements.length !== 1 ? 's' : ''), page: 'agent-my-work' as const, icon: Briefcase, color: 'text-blue-600', bg: 'bg-blue-50' },
-    { label: 'My Applications', desc: appliedIds.size + ' application' + (appliedIds.size !== 1 ? 's' : '') + ' submitted', page: 'agent-applications' as const, icon: CheckCircle2, color: 'text-green-600', bg: 'bg-green-50' },
+    { label: 'My Applications', desc: appliedIds.size + ' application' + (appliedIds.size !== 1 ? 's' : '') + ' submitted', page: 'agent-applications' as const, icon: CheckCircle2, color: 'text-sky-600', bg: 'bg-sky-50' },
     { label: 'Edit Profile', desc: 'Update your personal info and skills', page: 'agent-profile' as const, icon: User, color: 'text-purple-600', bg: 'bg-purple-50' },
     { label: 'Documents', desc: 'Upload your resume, ID, certificates', page: 'agent-documents' as const, icon: FileText, color: 'text-amber-600', bg: 'bg-amber-50' },
     { label: 'Availability', desc: 'Set your available dates and shifts', page: 'agent-availability' as const, icon: Calendar, color: 'text-pink-600', bg: 'bg-pink-50' },
@@ -207,8 +207,8 @@ export default function AgentDashboard() {
       <div className="relative rounded-xl overflow-hidden shadow-2xl shadow-[#0B1A2E]/20">
           <div className="relative bg-gradient-to-br from-[#0B1A2E] via-[#0d2240] to-[#0f2d52] px-6 py-6 text-white overflow-hidden">
             {/* Decorative gradient orbs */}
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#16A34A]/15 rounded-full blur-3xl -mr-16 -mt-16" />
-            <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-[#16A34A]/8 rounded-full blur-2xl" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-[#0EA5E9]/15 rounded-full blur-3xl -mr-16 -mt-16" />
+            <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-[#0EA5E9]/8 rounded-full blur-2xl" />
             {/* Subtle grid pattern */}
             <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
@@ -216,14 +216,14 @@ export default function AgentDashboard() {
               <div className="flex items-center gap-4 min-w-0">
                 {/* Avatar with gradient ring */}
                 <div className="relative shrink-0">
-                  <Avatar className="relative h-16 w-16 ring-2 ring-[#16A34A]/40 shadow-2xl">
+                  <Avatar className="relative h-16 w-16 ring-2 ring-[#0EA5E9]/40 shadow-2xl">
                     {currentUser?.avatar && <AvatarImage src={currentUser.avatar} alt={currentUser?.name || 'User'} />}
-                    <AvatarFallback className="bg-gradient-to-br from-[#16A34A] to-[#0F7B35] text-white text-xl font-bold">
+                    <AvatarFallback className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white text-xl font-bold">
                       {(currentUser?.name || 'U').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   {idVerificationStatus === 'verified' ? (
-                    <span className="absolute -bottom-0.5 -right-0.5 bg-[#16A34A] rounded-full p-1.5 ring-2 ring-[#0B1A2E] shadow-lg">
+                    <span className="absolute -bottom-0.5 -right-0.5 bg-[#0EA5E9] rounded-full p-1.5 ring-2 ring-[#0B1A2E] shadow-lg">
                       <ShieldCheck className="h-3.5 w-3.5 text-white" />
                     </span>
                   ) : (
@@ -235,7 +235,7 @@ export default function AgentDashboard() {
 
                 {/* Greeting + info */}
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-medium text-[#4ADE80] uppercase tracking-wider mb-0.5">
+                  <p className="text-[11px] font-medium text-[#7DD3FC] uppercase tracking-wider mb-0.5">
                     {(() => {
                       const hour = new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
                       const h = parseInt(hour);
@@ -245,7 +245,7 @@ export default function AgentDashboard() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-2xl font-bold tracking-tight">{currentUser?.name?.split(' ')[0]}</h2>
                     {idVerificationStatus === 'verified' && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16A34A]/20 border border-[#16A34A]/30 text-[#4ADE80] text-[10px] font-semibold uppercase tracking-wide">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0EA5E9]/20 border border-[#0EA5E9]/30 text-[#7DD3FC] text-[10px] font-semibold uppercase tracking-wide">
                         <ShieldCheck className="h-2.5 w-2.5" /> Verified
                       </span>
                     )}
@@ -266,7 +266,7 @@ export default function AgentDashboard() {
                 </div>
                 <div className="w-px h-8 bg-white/10" />
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-[#4ADE80] leading-none">{appliedIds.size}</p>
+                  <p className="text-2xl font-bold text-[#7DD3FC] leading-none">{appliedIds.size}</p>
                   <p className="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">Applied</p>
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function AgentDashboard() {
               }
             </p>
             {idVerificationStatus !== 'pending' && (
-              <Button size="sm" className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 mb-2" onClick={() => { setShowVerifyPopup(false); navigateTo('agent-verify-id' as never); }}>
+              <Button size="sm" className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 mb-2" onClick={() => { setShowVerifyPopup(false); navigateTo('agent-verify-id' as never); }}>
                 Verify Now <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
               </Button>
             )}
@@ -327,7 +327,7 @@ export default function AgentDashboard() {
         </Card>
         <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => navigateTo('agent-applications' as never)}>
           <CardContent className="p-3 flex items-center gap-2">
-            <div className="h-9 w-9 rounded-lg bg-green-50 flex items-center justify-center shrink-0"><CheckCircle2 className="h-4 w-4 text-green-600" /></div>
+            <div className="h-9 w-9 rounded-lg bg-sky-50 flex items-center justify-center shrink-0"><CheckCircle2 className="h-4 w-4 text-sky-600" /></div>
             <div className="min-w-0"><p className="text-[10px] text-gray-500">Applications</p><p className="text-lg font-bold leading-tight">{appliedIds.size}</p></div>
           </CardContent>
         </Card>
@@ -346,7 +346,7 @@ export default function AgentDashboard() {
       </div>
 
       {nextSalary && (
-        <Card className="bg-gradient-to-r from-[#16A34A] to-[#22c55e] border-0">
+        <Card className="bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8] border-0">
           <CardContent className="p-5 text-white">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-lg bg-white/20 flex items-center justify-center"><DollarSign className="h-5 w-5" /></div>
@@ -366,7 +366,7 @@ export default function AgentDashboard() {
         <CardContent className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Briefcase className="h-5 w-5 text-green-600" />
+              <Briefcase className="h-5 w-5 text-sky-600" />
               <h3 className="text-sm font-semibold">Available Jobs</h3>
               <Badge variant="secondary" className="text-xs">{jobs.length} job{jobs.length !== 1 ? 's' : ''}</Badge>
             </div>
@@ -387,7 +387,7 @@ export default function AgentDashboard() {
                         <div className="flex items-center gap-2 flex-wrap mb-1">
                           <h4 className="text-sm font-semibold text-gray-900">{job.jobTitle}</h4>
                           {isApplied && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-medium">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-medium">
                               <CheckCircle2 className="h-3 w-3" />Applied
                             </span>
                           )}
@@ -395,7 +395,7 @@ export default function AgentDashboard() {
                         </div>
                         <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-500 flex-wrap">
                           <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{job.location || 'Remote'}</span>
-                          {job.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#16A34A] font-semibold"><DollarSign className="h-3 w-3" />{job.hourlyRate.toFixed(2)}/hr</span>}
+                          {job.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold"><DollarSign className="h-3 w-3" />{job.hourlyRate.toFixed(2)}/hr</span>}
                           <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{PAY_FREQ_TEXT[job.payFrequency] || 'Paid bi-weekly'}</span>
                           {job.shift && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{job.shift}</span>}
                         </div>
@@ -414,7 +414,7 @@ export default function AgentDashboard() {
                           size="sm"
                           className={isApplied
                             ? 'bg-gray-100 text-gray-400 hover:bg-gray-100 text-xs h-8 cursor-default'
-                            : 'bg-[#16A34A] text-white hover:bg-[#16A34A]/90 text-xs h-8'}
+                            : 'bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 text-xs h-8'}
                           onClick={() => !isApplied && handleApply(job)}
                           disabled={isApplied}
                         >
@@ -475,7 +475,7 @@ export default function AgentDashboard() {
         <Card className="border-amber-200 bg-amber-50/50">
           <CardContent className="p-6 text-center">
             <p className="text-sm text-amber-700 mb-3">Your agent profile hasn&apos;t been set up yet. Complete your profile to apply for jobs.</p>
-            <Button size="sm" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => navigateTo('agent-profile')}>
+            <Button size="sm" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => navigateTo('agent-profile')}>
               <User className="h-3.5 w-3.5 mr-1.5" />Set Up Profile
             </Button>
           </CardContent>
@@ -490,7 +490,7 @@ export default function AgentDashboard() {
               <div className="flex items-center gap-2 flex-wrap mb-1.5">
                 {detailsJob.category && <Badge variant="outline" className="text-[10px]">{detailsJob.category}</Badge>}
                 {appliedIds.has(detailsJob.id) && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-medium">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-medium">
                     <CheckCircle2 className="h-3 w-3" />Applied
                   </span>
                 )}
@@ -499,7 +499,7 @@ export default function AgentDashboard() {
               <DialogDescription className="sr-only">Full job description, requirements, and skills.</DialogDescription>
               <div className="flex items-center gap-3 mt-2 text-xs text-gray-500 flex-wrap">
                 <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{detailsJob.location || 'Remote'}</span>
-                {detailsJob.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#16A34A] font-semibold"><DollarSign className="h-3 w-3" />{detailsJob.hourlyRate.toFixed(2)}/hr</span>}
+                {detailsJob.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold"><DollarSign className="h-3 w-3" />{detailsJob.hourlyRate.toFixed(2)}/hr</span>}
                 <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{PAY_FREQ_TEXT[detailsJob.payFrequency] || 'Paid bi-weekly'}</span>
                 {detailsJob.shift && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{detailsJob.shift}</span>}
               </div>
@@ -536,7 +536,7 @@ export default function AgentDashboard() {
                   <ul className="space-y-1.5">
                     {detailsJob.requirements.map((r: string, i: number) => (
                       <li key={i} className="text-sm text-gray-700 flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#16A34A] shrink-0" />
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0EA5E9] shrink-0" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -564,7 +564,7 @@ export default function AgentDashboard() {
               <Button
                 className={appliedIds.has(detailsJob.id)
                   ? 'bg-gray-200 text-gray-500 hover:bg-gray-200 cursor-default'
-                  : 'bg-[#16A34A] text-white hover:bg-[#16A34A]/90'}
+                  : 'bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90'}
                 disabled={appliedIds.has(detailsJob.id)}
                 onClick={() => { const job = detailsJob; setDetailsJob(null); if (job) handleApply(job); }}
               >
@@ -591,7 +591,7 @@ export default function AgentDashboard() {
       {submittingApp && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70">
           <div className="bg-white rounded-2xl p-8 flex flex-col items-center">
-            <div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full mb-3" />
+            <div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full mb-3" />
             <p className="text-sm text-gray-600">Submitting your application...</p>
           </div>
         </div>

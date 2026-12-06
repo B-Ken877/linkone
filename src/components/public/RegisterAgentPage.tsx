@@ -56,7 +56,7 @@ export default function RegisterAgentPage() {
           preferredShift: form.preferredShift,
         },
       });
-      addToast({ title: 'Account created!', description: 'Welcome to Gig Solutions. Signing you in...', variant: 'success' });
+      addToast({ title: 'Account created!', description: 'Welcome to LinkOne CC. Signing you in...', variant: 'success' });
 
       // Auto-login after successful registration
       try {
@@ -85,11 +85,11 @@ export default function RegisterAgentPage() {
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0B1A2E] to-[#1a2d4a] px-6 py-8 text-white">
             <div className="flex items-center justify-center mb-3">
-              <img src="/logo-wide.png" alt="Gig Solutions" className="h-12 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
+              <img src="/logo-wide.png" alt="LinkOne CC" className="h-12 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
             </div>
             <h1 className="text-2xl font-bold text-center">Create Your Free Account</h1>
             <p className="mt-2 text-center text-sm text-white/70">
-              Join Gig Solutions and apply for remote jobs across the Caribbean.
+              Join LinkOne CC and apply for remote jobs across the Caribbean.
             </p>
           </div>
 
@@ -163,7 +163,7 @@ export default function RegisterAgentPage() {
                   {SHIFTS.map(s => (
                     <button key={s} type="button" onClick={() => setForm(f => ({ ...f, preferredShift: f.preferredShift === s ? '' : s }))}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                        form.preferredShift === s ? 'bg-[#16A34A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        form.preferredShift === s ? 'bg-[#0EA5E9] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}>
                       {s}
                     </button>
@@ -177,7 +177,7 @@ export default function RegisterAgentPage() {
                   {LANGUAGES.map(l => (
                     <button key={l} type="button" onClick={() => toggle(languages, setLanguages, l)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                        languages.includes(l) ? 'bg-[#16A34A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        languages.includes(l) ? 'bg-[#0EA5E9] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}>
                       {l}
                     </button>
@@ -191,7 +191,7 @@ export default function RegisterAgentPage() {
                   {SKILLS.map(s => (
                     <button key={s} type="button" onClick={() => toggle(skills, setSkills, s)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                        skills.includes(s) ? 'bg-[#16A34A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        skills.includes(s) ? 'bg-[#0EA5E9] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}>
                       {s}
                     </button>
@@ -200,9 +200,9 @@ export default function RegisterAgentPage() {
               </div>
             </div>
 
-            <div className="bg-[#16A34A]/5 border border-[#16A34A]/20 rounded-lg p-4">
+            <div className="bg-[#0EA5E9]/5 border border-[#0EA5E9]/20 rounded-lg p-4">
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0 mt-0.5" />
                 <p className="text-xs text-gray-600">
                   <strong className="text-gray-900">Free to register.</strong> No payment required to create an account.
                   When you find a job you like, you&apos;ll take a quick assessment to apply.
@@ -210,13 +210,13 @@ export default function RegisterAgentPage() {
               </div>
             </div>
 
-            <Button type="submit" disabled={loading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 py-6 text-base font-semibold">
+            <Button type="submit" disabled={loading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 py-6 text-base font-semibold">
               {loading ? <><Loader2 className="mr-2 size-4 animate-spin" />Creating Account...</> : <>Create Free Account <ArrowRight className="ml-2 h-4 w-4" /></>}
             </Button>
 
             <p className="text-center text-sm text-gray-500">
               Already have an account?{' '}
-              <button type="button" onClick={() => navigateTo('login')} className="font-semibold text-[#16A34A] hover:underline">
+              <button type="button" onClick={() => navigateTo('login')} className="font-semibold text-[#0EA5E9] hover:underline">
                 Sign in
               </button>
             </p>

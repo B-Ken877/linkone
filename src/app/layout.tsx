@@ -19,10 +19,10 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Gig Solutions — Staffing Resource Management System",
+  title: "LinkOne CC — Staffing Resource Management System",
   description: "Enterprise staffing platform connecting qualified customer support agents with call centers and companies seeking remote talent across the Caribbean and beyond.",
-  keywords: ["staffing", "remote talent", "customer support", "call center", "Caribbean", "Gig Solutions", "SRMS"],
-  authors: [{ name: "Gig Solutions" }],
+  keywords: ["staffing", "remote talent", "customer support", "call center", "Caribbean", "LinkOne CC", "SRMS"],
+  authors: [{ name: "LinkOne CC" }],
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -36,18 +36,18 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Gig Solutions",
+    title: "LinkOne CC",
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "Gig Solutions — Staffing Resource Management System",
+    title: "LinkOne CC — Staffing Resource Management System",
     description: "Enterprise staffing platform for Caribbean and global remote talent.",
     type: "website",
-    images: [{ url: "/logo-square.png", width: 512, height: 512, alt: "Gig Solutions" }],
+    images: [{ url: "/logo-square.png", width: 512, height: 512, alt: "LinkOne CC" }],
   },
   twitter: {
     card: "summary",
-    title: "Gig Solutions — Staffing Resource Management System",
+    title: "LinkOne CC — Staffing Resource Management System",
     description: "Enterprise staffing platform for Caribbean and global remote talent.",
     images: ["/logo-square.png"],
   },

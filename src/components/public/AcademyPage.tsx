@@ -14,12 +14,12 @@ import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/lib/store';
 
 /**
- * Gig Solutions Academy — landing page for the translation book guide.
+ * LinkOne CC Academy — landing page for the translation book guide.
  *
  * Ported from the standalone marketing page at medikahaiti.site/gig
- * (a static HTML/CSS page). Adapted to React + Tailwind + the gig-solutions
- * component library. The "GS" initials logo block from the original is
- * replaced with the actual gig-solutions logo image (/logo-wide.png).
+ * (a static HTML/CSS page). Adapted to React + Tailwind + the linkone-cc
+ * component library. The "L1" initials logo block from the original is
+ * replaced with the actual linkone-cc logo image (/logo-wide.png).
  *
  * The page sells a $5 sample chapter of "The Translator's Blueprint"
  * — a book that teaches call center agents how to transition into
@@ -164,7 +164,7 @@ export default function AcademyPage() {
             width: '800px',
             height: '800px',
             background:
-              'radial-gradient(circle, rgba(22,163,74,0.12) 0%, transparent 70%)',
+              'radial-gradient(circle, rgba(14, 165, 233,0.12) 0%, transparent 70%)',
           }}
         />
         {/* Bottom fade to white */}
@@ -180,9 +180,9 @@ export default function AcademyPage() {
             <motion.span
               variants={fadeUp}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-[#16A34A]/15 border border-[#16A34A]/30 text-[#22C55E] px-4 py-1.5 rounded-full text-xs font-semibold mb-6"
+              className="inline-flex items-center gap-2 bg-[#0EA5E9]/15 border border-[#0EA5E9]/30 text-[#38BDF8] px-4 py-1.5 rounded-full text-xs font-semibold mb-6"
             >
-              <span className="w-1.5 h-1.5 bg-[#22C55E] rounded-full animate-pulse" />
+              <span className="w-1.5 h-1.5 bg-[#38BDF8] rounded-full animate-pulse" />
               New Release — 2026 Edition
             </motion.span>
 
@@ -193,7 +193,7 @@ export default function AcademyPage() {
               style={{ fontFamily: '"Playfair Display", serif' }}
             >
               Turn Your Call Center Experience Into a{' '}
-              <em className="not-italic text-[#22C55E]">
+              <em className="not-italic text-[#38BDF8]">
                 Thriving Translation Career
               </em>
             </motion.h1>
@@ -231,7 +231,7 @@ export default function AcademyPage() {
             >
               {HERO_STATS.map((s) => (
                 <div key={s.label}>
-                  <div className="text-3xl font-extrabold text-[#22C55E]">
+                  <div className="text-3xl font-extrabold text-[#38BDF8]">
                     {s.num}
                   </div>
                   <div className="text-xs text-white/50 mt-1 uppercase tracking-widest">
@@ -257,7 +257,7 @@ export default function AcademyPage() {
             />
             {/* Floating badge */}
             <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl p-4 flex items-center gap-3 z-10 max-w-xs">
-              <div className="w-12 h-12 rounded-lg bg-[#16A34A]/10 flex items-center justify-center text-2xl">
+              <div className="w-12 h-12 rounded-lg bg-[#0EA5E9]/10 flex items-center justify-center text-2xl">
                 📘
               </div>
               <div>
@@ -284,9 +284,9 @@ export default function AcademyPage() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[#16A34A] text-xs font-bold uppercase tracking-widest mb-4"
+              className="inline-flex items-center gap-2 text-[#0EA5E9] text-xs font-bold uppercase tracking-widest mb-4"
             >
-              <span className="w-6 h-0.5 bg-[#16A34A]" />
+              <span className="w-6 h-0.5 bg-[#0EA5E9]" />
               The Reality
             </motion.span>
             <motion.h2
@@ -353,7 +353,7 @@ export default function AcademyPage() {
           >
             <img
               src="/academy-book-cover.jpg"
-              alt="The Translator’s Blueprint — Gig Solutions Academy book cover"
+              alt="The Translator’s Blueprint — LinkOne CC Academy book cover"
               className="w-4/5 max-w-xs rounded-xl shadow-2xl transition-transform hover:scale-105"
             />
           </motion.div>
@@ -367,9 +367,9 @@ export default function AcademyPage() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[#16A34A] text-xs font-bold uppercase tracking-widest mb-4"
+              className="inline-flex items-center gap-2 text-[#0EA5E9] text-xs font-bold uppercase tracking-widest mb-4"
             >
-              <span className="w-6 h-0.5 bg-[#16A34A]" />
+              <span className="w-6 h-0.5 bg-[#0EA5E9]" />
               The Book
             </motion.span>
             <motion.h2
@@ -398,8 +398,8 @@ export default function AcademyPage() {
                   key={f}
                   className="flex items-start gap-3 text-sm text-gray-600 leading-relaxed"
                 >
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#16A34A]/10 flex items-center justify-center mt-0.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#0EA5E9]/10 flex items-center justify-center mt-0.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
                   </span>
                   {f}
                 </li>
@@ -411,7 +411,7 @@ export default function AcademyPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button className="bg-[#16A34A] hover:bg-[#0F7B35] text-white font-bold px-8 py-6 text-base shadow-lg shadow-[#16A34A]/35 rounded-xl">
+                <Button className="bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-bold px-8 py-6 text-base shadow-lg shadow-[#0EA5E9]/35 rounded-xl">
                   Get Your Sample Chapter — $5
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -432,9 +432,9 @@ export default function AcademyPage() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[#16A34A] text-xs font-bold uppercase tracking-widest mb-4"
+              className="inline-flex items-center gap-2 text-[#0EA5E9] text-xs font-bold uppercase tracking-widest mb-4"
             >
-              <span className="w-6 h-0.5 bg-[#16A34A]" />
+              <span className="w-6 h-0.5 bg-[#0EA5E9]" />
               Success Stories
             </motion.span>
             <motion.h2
@@ -463,7 +463,7 @@ export default function AcademyPage() {
                 variants={stagger}
                 className="bg-white rounded-xl p-8 border border-gray-200 relative text-left"
               >
-                <Quote className="absolute top-5 right-6 h-12 w-12 text-[#16A34A]/15" />
+                <Quote className="absolute top-5 right-6 h-12 w-12 text-[#0EA5E9]/15" />
                 <div className="flex items-center gap-1 text-[#F59E0B] mb-4 tracking-widest">
                   {Array.from({ length: t.stars }).map((_, idx) => (
                     <Star key={idx} className="h-4 w-4 fill-current" />
@@ -500,9 +500,9 @@ export default function AcademyPage() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[#16A34A] text-xs font-bold uppercase tracking-widest mb-4"
+              className="inline-flex items-center gap-2 text-[#0EA5E9] text-xs font-bold uppercase tracking-widest mb-4"
             >
-              <span className="w-6 h-0.5 bg-[#16A34A]" />
+              <span className="w-6 h-0.5 bg-[#0EA5E9]" />
               Get Started Today
             </motion.span>
             <motion.h2
@@ -528,12 +528,12 @@ export default function AcademyPage() {
             className="relative bg-white border-2 border-gray-200 rounded-3xl p-10 sm:p-12 text-left overflow-hidden transition-all hover:-translate-y-1 hover:shadow-2xl"
           >
             {/* Best Value ribbon */}
-            <div className="absolute top-6 -right-10 bg-[#16A34A] text-white text-xs font-bold px-10 py-1.5 transform rotate-45 uppercase tracking-widest">
+            <div className="absolute top-6 -right-10 bg-[#0EA5E9] text-white text-xs font-bold px-10 py-1.5 transform rotate-45 uppercase tracking-widest">
               Best Value
             </div>
 
             <div className="text-center mb-6">
-              <div className="text-xs font-bold text-[#16A34A] uppercase tracking-widest mb-4">
+              <div className="text-xs font-bold text-[#0EA5E9] uppercase tracking-widest mb-4">
                 Sample Chapter
               </div>
               <div className="text-6xl font-extrabold text-[#0B1D3A] leading-none">
@@ -554,8 +554,8 @@ export default function AcademyPage() {
                   key={f}
                   className="flex items-center gap-3 text-sm text-gray-600"
                 >
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#16A34A]/10 flex items-center justify-center">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" />
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#0EA5E9]/10 flex items-center justify-center">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0EA5E9]" />
                   </span>
                   {f}
                 </li>
@@ -567,7 +567,7 @@ export default function AcademyPage() {
               rel="noopener noreferrer"
               className="block"
             >
-              <Button className="w-full bg-[#16A34A] hover:bg-[#0F7B35] text-white font-bold py-5 text-base shadow-lg shadow-[#16A34A]/35 rounded-xl">
+              <Button className="w-full bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-bold py-5 text-base shadow-lg shadow-[#0EA5E9]/35 rounded-xl">
                 <CheckCircle2 className="h-5 w-5" />
                 Buy Now — $5.00
               </Button>
@@ -593,9 +593,9 @@ export default function AcademyPage() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[#16A34A] text-xs font-bold uppercase tracking-widest mb-4"
+              className="inline-flex items-center gap-2 text-[#0EA5E9] text-xs font-bold uppercase tracking-widest mb-4"
             >
-              <span className="w-6 h-0.5 bg-[#16A34A]" />
+              <span className="w-6 h-0.5 bg-[#0EA5E9]" />
               FAQ
             </motion.span>
             <motion.h2
@@ -621,7 +621,7 @@ export default function AcademyPage() {
                   >
                     <span>{item.q}</span>
                     <ChevronDown
-                      className={`h-5 w-5 text-[#16A34A] flex-shrink-0 transition-transform ${
+                      className={`h-5 w-5 text-[#0EA5E9] flex-shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -661,7 +661,7 @@ export default function AcademyPage() {
             width: '600px',
             height: '600px',
             background:
-              'radial-gradient(circle, rgba(22,163,74,0.08) 0%, transparent 70%)',
+              'radial-gradient(circle, rgba(14, 165, 233,0.08) 0%, transparent 70%)',
           }}
         />
         <motion.div
@@ -683,14 +683,14 @@ export default function AcademyPage() {
             className="text-lg text-white/60 mb-10 max-w-2xl mx-auto"
           >
             Join 2,000+ call center professionals who are already building their
-            translation career with Gig Solutions Academy.
+            translation career with LinkOne CC Academy.
           </motion.p>
           <motion.div variants={fadeUp}>
             <a
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-[#16A34A] hover:bg-[#0F7B35] text-white font-bold text-lg px-12 py-6 rounded-xl shadow-lg shadow-[#16A34A]/40">
+              <Button className="bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-bold text-lg px-12 py-6 rounded-xl shadow-lg shadow-[#0EA5E9]/40">
                 Get Your Sample for $5 — Start Today
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>

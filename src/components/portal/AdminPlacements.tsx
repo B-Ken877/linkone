@@ -234,7 +234,7 @@ export default function AdminPlacements() {
   };
 
   if (loading && view === 'jobs') {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
 
   if (error) {
@@ -258,7 +258,7 @@ export default function AdminPlacements() {
             <DialogTitle>Hire {hireDialog?.agent?.name || 'Agent'}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="p-3 rounded-lg bg-green-50 border border-green-200">
+            <div className="p-3 rounded-lg bg-sky-50 border border-sky-200">
               <p className="text-sm font-medium text-gray-900">{hireDialog?.jobPost?.jobTitle}</p>
               <p className="text-xs text-gray-500 mt-0.5">The agent will be notified: &quot;Congratulations, your application has been approved, and you&apos;ve been hired for the job.&quot;</p>
             </div>
@@ -274,7 +274,7 @@ export default function AdminPlacements() {
               <Label>Next Salary Date (optional)</Label>
               <Input type="date" value={hireForm.nextSalaryDate} onChange={e => setHireForm(f => ({ ...f, nextSalaryDate: e.target.value }))} />
             </div>
-            <Button onClick={handleConfirmHire} disabled={actionLoading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+            <Button onClick={handleConfirmHire} disabled={actionLoading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
               {actionLoading ? 'Hiring...' : <><CheckCircle2 className="h-4 w-4 mr-2" />Confirm Hire</>}
             </Button>
           </div>
@@ -295,7 +295,7 @@ export default function AdminPlacements() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+              className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
               onClick={() => hireConfirmApp && handleConfirmHireConfirmed(hireConfirmApp)}
             >
               Yes, Hire
@@ -416,7 +416,7 @@ export default function AdminPlacements() {
           <div className="flex justify-end gap-2 pt-2 border-t">
             <Button variant="outline" onClick={() => setScheduleApp(null)}>Cancel</Button>
             <Button
-              className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+              className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
               onClick={handleConfirmSchedule}
               disabled={actionLoading || !scheduleDate}
             >
@@ -451,7 +451,7 @@ export default function AdminPlacements() {
           </CardContent></Card>
           <Card><CardContent className="p-4">
             <p className="text-xs text-gray-500">Active Placements</p>
-            <p className="text-2xl font-bold mt-1 text-green-600">{jobs.reduce((s, j) => s + (j._count?.placements || 0), 0)}</p>
+            <p className="text-2xl font-bold mt-1 text-sky-600">{jobs.reduce((s, j) => s + (j._count?.placements || 0), 0)}</p>
           </CardContent></Card>
         </div>
 
@@ -475,13 +475,13 @@ export default function AdminPlacements() {
                       <h3 className="font-semibold text-gray-900">{job.jobTitle}</h3>
                       <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-500 flex-wrap">
                         <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{job.location || 'Remote'}</span>
-                        {job.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#16A34A] font-semibold"><DollarSign className="h-3 w-3" />{job.hourlyRate.toFixed(2)}/hr</span>}
+                        {job.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold"><DollarSign className="h-3 w-3" />{job.hourlyRate.toFixed(2)}/hr</span>}
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" />Posted {new Date(job.createdAt).toLocaleDateString()}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-[#16A34A]">{job._count?.applications || 0}</p>
+                        <p className="text-2xl font-bold text-[#0EA5E9]">{job._count?.applications || 0}</p>
                         <p className="text-[10px] text-gray-500 uppercase">Applicants</p>
                       </div>
                       <ChevronRight className="h-5 w-5 text-gray-400" />
@@ -512,7 +512,7 @@ export default function AdminPlacements() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>
+          <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>
         ) : applications.length === 0 ? (
           <Card><CardContent className="py-12 text-center text-gray-400">
             <User className="h-10 w-10 mx-auto mb-3 opacity-30" />
@@ -525,7 +525,7 @@ export default function AdminPlacements() {
               const statusConfig: Record<string, { label: string; color: string; bg: string; icon: any }> = {
                 applied: { label: 'Pending Review', color: 'text-blue-700', bg: 'bg-blue-100', icon: Clock },
                 interview_scheduled: { label: 'Interview Scheduled', color: 'text-amber-700', bg: 'bg-amber-100', icon: CalendarClock },
-                hired: { label: 'Hired', color: 'text-green-700', bg: 'bg-green-100', icon: CheckCircle2 },
+                hired: { label: 'Hired', color: 'text-sky-700', bg: 'bg-sky-100', icon: CheckCircle2 },
                 rejected: { label: 'Rejected', color: 'text-red-700', bg: 'bg-red-100', icon: XCircle },
               };
               const sc = statusConfig[status] || statusConfig.applied;
@@ -538,12 +538,12 @@ export default function AdminPlacements() {
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); handleApplicantClick(app); }}
-                        className="shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40 cursor-pointer"
+                        className="shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40 cursor-pointer"
                         title="View videos and details"
                       >
                         <Avatar className="h-11 w-11">
                           {app.agent?.avatar && <AvatarImage src={app.agent.avatar} alt={app.agent?.name || 'Agent'} />}
-                          <AvatarFallback className="bg-[#16A34A] text-white text-xs font-bold">
+                          <AvatarFallback className="bg-[#0EA5E9] text-white text-xs font-bold">
                             {(app.agent?.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
@@ -553,7 +553,7 @@ export default function AdminPlacements() {
                           <button
                             type="button"
                             onClick={(e) => { e.stopPropagation(); handleApplicantClick(app); }}
-                            className="font-semibold text-gray-900 hover:text-[#16A34A] transition-colors text-left truncate"
+                            className="font-semibold text-gray-900 hover:text-[#0EA5E9] transition-colors text-left truncate"
                             title="View videos and details"
                           >
                             {app.agent?.name || 'Agent'}
@@ -586,7 +586,7 @@ export default function AdminPlacements() {
                           </Button>
                           <Button
                             size="sm"
-                            className="flex-1 h-9 bg-[#16A34A] text-white hover:bg-[#16A34A]/90 text-xs"
+                            className="flex-1 h-9 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 text-xs"
                             onClick={() => handleHireClick(app)}
                           >
                             <CheckCircle2 className="h-3.5 w-3.5 mr-1.5 shrink-0" />
@@ -641,7 +641,7 @@ export default function AdminPlacements() {
             <div className="flex items-center gap-4">
               <Avatar className="h-14 w-14">
                 {selectedApp.agent?.avatar && <AvatarImage src={selectedApp.agent.avatar} alt={selectedApp.agent?.name || 'Agent'} />}
-                <AvatarFallback className="bg-[#16A34A] text-white text-lg font-bold">
+                <AvatarFallback className="bg-[#0EA5E9] text-white text-lg font-bold">
                   {(selectedApp.agent?.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
@@ -664,7 +664,7 @@ export default function AdminPlacements() {
                   <Button variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50" onClick={() => openScheduleModal(selectedApp)} disabled={actionLoading}>
                     <CalendarClock className="h-4 w-4 mr-2" />Schedule Interview
                   </Button>
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => handleHireClick(selectedApp)} disabled={actionLoading}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => handleHireClick(selectedApp)} disabled={actionLoading}>
                     <CheckCircle2 className="h-4 w-4 mr-2" />Hire Agent
                   </Button>
                   <Button variant="outline" className="text-red-600 border-red-300 hover:bg-red-50" onClick={() => handleReject(selectedApp)} disabled={actionLoading}>
@@ -678,7 +678,7 @@ export default function AdminPlacements() {
                   <Button variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-50" onClick={() => openScheduleModal(selectedApp)} disabled={actionLoading}>
                     <CalendarClock className="h-4 w-4 mr-2" />Reschedule Interview
                   </Button>
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => handleHireClick(selectedApp)} disabled={actionLoading}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => handleHireClick(selectedApp)} disabled={actionLoading}>
                     <CheckCircle2 className="h-4 w-4 mr-2" />Hire Agent
                   </Button>
                   <Button variant="outline" className="text-red-600 border-red-300 hover:bg-red-50" onClick={() => handleReject(selectedApp)} disabled={actionLoading}>
@@ -686,7 +686,7 @@ export default function AdminPlacements() {
                   </Button>
                 </div>
               )}
-              {status === 'hired' && <Badge className="bg-green-100 text-green-700 text-xs uppercase">Hired</Badge>}
+              {status === 'hired' && <Badge className="bg-sky-100 text-sky-700 text-xs uppercase">Hired</Badge>}
               {status === 'rejected' && <Badge className="bg-red-100 text-red-700 text-xs uppercase">Rejected</Badge>}
             </div>
           </CardContent>
@@ -695,7 +695,7 @@ export default function AdminPlacements() {
         {/* Video recordings */}
         <div>
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-            <Video className="h-4 w-4 text-[#16A34A]" />Video Responses ({videos.length})
+            <Video className="h-4 w-4 text-[#0EA5E9]" />Video Responses ({videos.length})
           </h3>
           {videos.length === 0 ? (
             <Card><CardContent className="py-12 text-center text-gray-400">
@@ -708,7 +708,7 @@ export default function AdminPlacements() {
                 <Card key={v.id}>
                   <CardContent className="p-5">
                     <div className="flex items-start gap-2 mb-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white text-xs font-bold">{v.questionIndex + 1}</span>
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white text-xs font-bold">{v.questionIndex + 1}</span>
                       <p className="text-sm font-medium text-gray-900 flex-1">{v.questionText}</p>
                     </div>
                     <div className="rounded-xl overflow-hidden bg-black">

@@ -35,8 +35,8 @@ export default function PublicNavbar() {
       className={`sticky top-0 z-40 transition-all ${scrolled ? 'shadow-lg' : ''}`}
       style={{
         background: scrolled
-          ? 'linear-gradient(to right, rgba(11,26,46,0.97), rgba(22,163,74,0.97))'
-          : 'linear-gradient(to right, #0B1A2E, #16A34A)',
+          ? 'linear-gradient(to right, rgba(11,26,46,0.97), rgba(14, 165, 233,0.97))'
+          : 'linear-gradient(to right, #0B1A2E, #0EA5E9)',
         backdropFilter: scrolled ? 'blur(8px)' : 'none',
       }}
     >
@@ -44,7 +44,7 @@ export default function PublicNavbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <button onClick={() => handleNav('home')} className="flex items-center">
-            <img src="/logo-wide.png" alt="Gig Solutions" className="h-9 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
+            <img src="/logo-wide.png" alt="LinkOne CC" className="h-9 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
           </button>
 
           {/* Desktop nav */}
@@ -96,7 +96,7 @@ export default function PublicNavbar() {
       {mobileOpen && (
         <div
           className="md:hidden border-t border-white/15"
-          style={{ background: 'linear-gradient(to right, #0B1A2E, #16A34A)' }}
+          style={{ background: 'linear-gradient(to right, #0B1A2E, #0EA5E9)' }}
         >
           <nav className="px-4 py-3 space-y-1">
             {NAV_LINKS.map(link => (

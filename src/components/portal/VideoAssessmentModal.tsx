@@ -286,7 +286,7 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
       >
         <div className="sticky top-0 bg-white border-b px-6 py-4 flex items-center justify-between z-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#16A34A]">Video Assessment</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">Video Assessment</p>
             <h2 className="text-lg font-bold text-gray-900">{job.jobTitle}</h2>
           </div>
           <button onClick={handleClose} className="p-1.5 rounded-md text-gray-400 hover:bg-gray-100">
@@ -300,8 +300,8 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
             {stage === 'intro' && (
               <motion.div key="intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <div className="text-center py-4">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#16A34A]/10">
-                    <Video className="h-8 w-8 text-[#16A34A]" />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0EA5E9]/10">
+                    <Video className="h-8 w-8 text-[#0EA5E9]" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">Video Assessment</h3>
                   <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
@@ -319,7 +319,7 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
                       <p className="text-[10px] text-gray-500 uppercase tracking-wider">Per Answer</p>
                     </CardContent></Card>
                     <Card><CardContent className="p-3 text-center">
-                      <p className="text-lg font-bold text-[#16A34A]">Unlimited</p>
+                      <p className="text-lg font-bold text-[#0EA5E9]">Unlimited</p>
                       <p className="text-[10px] text-gray-500 uppercase tracking-wider">Retakes</p>
                     </CardContent></Card>
                   </div>
@@ -334,7 +334,7 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
                     </p>
                   </div>
 
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={handleStartAssessment}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={handleStartAssessment}>
                     <Video className="h-4 w-4 mr-2" /> Start Assessment
                   </Button>
                 </div>
@@ -466,7 +466,7 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
                     <Button variant="outline" onClick={handleRetake}>
                       <RotateCcw className="h-4 w-4 mr-2" /> Retake
                     </Button>
-                    <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={handleSubmitResponse}>
+                    <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={handleSubmitResponse}>
                       {isLastQuestion ? (<><Send className="h-4 w-4 mr-2" /> Submit Application</>) : (<>Submit & Next <ArrowRight className="h-4 w-4 ml-2" /></>)}
                     </Button>
                   </div>
@@ -509,16 +509,16 @@ export default function VideoAssessmentModal({ job, onClose, onComplete }: Video
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', delay: 0.1 }}
-                    className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#16A34A]/10"
+                    className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#0EA5E9]/10"
                   >
-                    <CheckCircle2 className="h-12 w-12 text-[#16A34A]" />
+                    <CheckCircle2 className="h-12 w-12 text-[#0EA5E9]" />
                   </motion.div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">Application Submitted!</h3>
                   <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
                     Thank you for your video responses. We will review your application and contact you soon.
                     You can track the status of your application from your dashboard.
                   </p>
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={handleClose}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={handleClose}>
                     Done
                   </Button>
                 </div>

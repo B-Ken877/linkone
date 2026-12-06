@@ -66,8 +66,8 @@ const TIER_CONFIG: Record<VerificationTier, TierConfig> = {
   trusted_partner: {
     label: 'Trusted Partner',
     icon: ShieldCheck,
-    gradient: 'from-[#10b981] via-[#059669] to-[#065f46]',
-    ring: 'ring-[#6ee7b7]/50',
+    gradient: 'from-[#38BDF8] via-[#0284C7] to-[#075985]',
+    ring: 'ring-[#7DD3FC]/50',
     text: 'text-white',
     glow: '0 1px 2px rgba(6,95,70,0.45), 0 0 0 1px rgba(110,231,183,0.35), 0 0 14px rgba(16,185,129,0.35)',
     shimmer: 'from-white/0 via-white/40 to-white/0',
@@ -249,7 +249,7 @@ export function VerifiedBadgeStyles() {
 }
 
 /**
- * Gig Score ring — circular progress showing the agent's composite score (0-100).
+ * Link Score ring — circular progress showing the agent's composite score (0-100).
  * Renders as a small SVG ring with the score number in the center.
  */
 export function GigScoreRing({
@@ -273,7 +273,7 @@ export function GigScoreRing({
   // Tier colors mirror the badge system for visual cohesion
   let color = '#9ca3af'; // gray-400 default
   if (safe >= 90) color = '#ffd700';       // gold (elite)
-  else if (safe >= 75) color = '#16a34a';  // green-600
+  else if (safe >= 75) color = '#0EA5E9';  // green-600
   else if (safe >= 50) color = '#3b82f6';  // blue-500
   else if (safe >= 30) color = '#f59e0b';  // amber-500
   else color = '#ef4444';                  // red-500
@@ -281,7 +281,7 @@ export function GigScoreRing({
   return (
     <span
       className={cn('inline-flex items-center gap-1.5', className)}
-      title={`Gig Score: ${safe}/100`}
+      title={`Link Score: ${safe}/100`}
     >
       <svg
         width={size}
@@ -321,7 +321,7 @@ export function GigScoreRing({
       </span>
       {showLabel && (
         <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 ml-0.5">
-          Gig Score
+          Link Score
         </span>
       )}
     </span>

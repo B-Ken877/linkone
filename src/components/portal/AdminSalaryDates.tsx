@@ -100,7 +100,7 @@ export default function AdminSalaryDates() {
     }
   };
 
-  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
 
   if (error) {
     return (
@@ -130,7 +130,7 @@ export default function AdminSalaryDates() {
           <h2 className="text-lg font-semibold">Salary Dates</h2>
           <p className="text-sm text-gray-500">Set pay dates per job. Agents only see pay dates for jobs they&apos;re hired on.</p>
         </div>
-        <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => setOpen(true)} disabled={jobs.length === 0}>
+        <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => setOpen(true)} disabled={jobs.length === 0}>
           <Plus className="h-4 w-4 mr-2" />Add Pay Date
         </Button>
       </div>
@@ -151,7 +151,7 @@ export default function AdminSalaryDates() {
       <Card>
         <CardContent className="p-5">
           <div className="flex items-center gap-2 mb-4">
-            <CalendarClock className="h-5 w-5 text-[#16A34A]" />
+            <CalendarClock className="h-5 w-5 text-[#0EA5E9]" />
             <h3 className="text-sm font-semibold">Upcoming Pay Dates</h3>
             <Badge variant="secondary" className="text-xs">{upcoming.length}</Badge>
           </div>
@@ -174,9 +174,9 @@ export default function AdminSalaryDates() {
                   <div className="space-y-2 ml-6">
                     {group.dates.map(d => (
                       <div key={d.id} className="flex items-center gap-3 p-3 border rounded-lg hover:shadow-sm transition-shadow bg-white">
-                        <div className="h-12 w-12 rounded-lg bg-[#16A34A]/10 flex flex-col items-center justify-center shrink-0">
-                          <span className="text-[10px] font-bold text-[#16A34A] uppercase">{new Date(d.payDate).toLocaleDateString('en-US', { month: 'short' })}</span>
-                          <span className="text-base font-bold text-[#16A34A]">{new Date(d.payDate).getDate()}</span>
+                        <div className="h-12 w-12 rounded-lg bg-[#0EA5E9]/10 flex flex-col items-center justify-center shrink-0">
+                          <span className="text-[10px] font-bold text-[#0EA5E9] uppercase">{new Date(d.payDate).toLocaleDateString('en-US', { month: 'short' })}</span>
+                          <span className="text-base font-bold text-[#0EA5E9]">{new Date(d.payDate).getDate()}</span>
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-gray-900">
@@ -264,7 +264,7 @@ export default function AdminSalaryDates() {
               <Label>Description (optional)</Label>
               <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2} placeholder="e.g. December 2024 pay cycle" />
             </div>
-            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
               {loading ? 'Saving...' : 'Add Pay Date'}
             </Button>
           </div>

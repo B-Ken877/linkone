@@ -223,7 +223,7 @@ export default function AgentAvailability() {
       {agent?.preferredShift && (
         <Card className="border-0 shadow-sm">
           <CardContent className="p-4 flex items-center gap-3">
-            <Clock className="h-5 w-5 text-green-600" />
+            <Clock className="h-5 w-5 text-sky-600" />
             <div>
               <p className="text-sm font-medium text-gray-900">Preferred Shift</p>
               <p className="text-sm text-gray-500">{agent.preferredShift}</p>
@@ -265,15 +265,15 @@ export default function AgentAvailability() {
                     key={day}
                     className={cn(
                       'relative h-9 flex flex-col items-center justify-center text-xs rounded-md',
-                      isToday && 'bg-green-50 font-bold text-green-700',
-                      slot?.isAvailable && 'bg-green-50 text-green-700',
+                      isToday && 'bg-sky-50 font-bold text-sky-700',
+                      slot?.isAvailable && 'bg-sky-50 text-sky-700',
                       slot && !slot.isAvailable && 'bg-red-50 text-red-600',
                       !slot && !isToday && 'hover:bg-gray-50'
                     )}
                   >
                     {day}
                     {slot?.isAvailable && (
-                      <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-green-500" />
+                      <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-sky-500" />
                     )}
                   </div>
                 );
@@ -281,7 +281,7 @@ export default function AgentAvailability() {
             </div>
             <div className="flex items-center gap-3 mt-3 px-1">
               <div className="flex items-center gap-1.5 text-[11px] text-gray-500">
-                <div className="h-2.5 w-2.5 rounded bg-green-100 border border-green-300" />
+                <div className="h-2.5 w-2.5 rounded bg-sky-100 border border-sky-300" />
                 Available
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-gray-500">
@@ -324,7 +324,7 @@ export default function AgentAvailability() {
                         <TableCell className="text-sm text-gray-500">{s.endTime || '—'}</TableCell>
                         <TableCell>
                           {s.isAvailable ? (
-                            <Badge className="bg-green-100 text-green-800 border border-green-200 text-xs">
+                            <Badge className="bg-sky-100 text-sky-800 border border-sky-200 text-xs">
                               <CheckCircle2 className="h-3 w-3 mr-1" />
                               Available
                             </Badge>

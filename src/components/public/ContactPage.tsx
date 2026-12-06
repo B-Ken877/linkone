@@ -13,7 +13,7 @@ const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 const stagger = { visible: { transition: { staggerChildren: 0.12 } } };
 const SUBJECTS = ['General Inquiry', 'Agent Registration', 'Partnership Inquiry', 'Payment Support', 'Technical Issue', 'Other'];
 const CONTACT_INFO = [
-  { icon: Mail, label: 'Email', value: 'contact.gigsolutions@gmail.com', href: 'mailto:contact.gigsolutions@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'contact@linkone.cc', href: 'mailto:contact@linkone.cc' },
   { icon: MapPin, label: 'Location', value: 'Petion-ville, Port-au-Prince, Haiti', href: null },
   { icon: Clock, label: 'Hours', value: 'Mon-Fri 8AM-6PM EST', href: null },
 ];
@@ -42,7 +42,7 @@ export default function ContactPage() {
     e.preventDefault();
     if (!validate()) return;
 
-    const subject = encodeURIComponent(`[Gig Solutions] ${form.subject} - from ${form.name}`);
+    const subject = encodeURIComponent(`[LinkOne CC] ${form.subject} - from ${form.name}`);
     const bodyLines = [
       `Name: ${form.name}`,
       `Email: ${form.email}`,
@@ -53,7 +53,7 @@ export default function ContactPage() {
       form.message,
     ];
     const body = encodeURIComponent(bodyLines.filter(Boolean).join('\n'));
-    window.open(`mailto:contact.gigsolutions@gmail.com?subject=${subject}&body=${body}`, '_self');
+    window.open(`mailto:contact@linkone.cc?subject=${subject}&body=${body}`, '_self');
   };
 
   return (
@@ -63,8 +63,8 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1A2E] via-[#0B1A2E]/90 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
-            <motion.span variants={fadeUp} transition={{ duration: 0.5 }} className="mb-4 inline-block rounded-full bg-[#16A34A]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#16A34A]">Contact</motion.span>
-            <motion.h1 variants={fadeUp} transition={{ duration: 0.5 }} className="text-4xl font-bold tracking-tight sm:text-5xl">Get in <span className="text-[#16A34A]">Touch</span></motion.h1>
+            <motion.span variants={fadeUp} transition={{ duration: 0.5 }} className="mb-4 inline-block rounded-full bg-[#0EA5E9]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">Contact</motion.span>
+            <motion.h1 variants={fadeUp} transition={{ duration: 0.5 }} className="text-4xl font-bold tracking-tight sm:text-5xl">Get in <span className="text-[#0EA5E9]">Touch</span></motion.h1>
             <motion.p variants={fadeUp} transition={{ duration: 0.5 }} className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">Have a question about the platform, need help with your account, or want to explore a partnership? We would love to hear from you.</motion.p>
           </motion.div>
         </div>
@@ -106,7 +106,7 @@ export default function ContactPage() {
                   <Textarea value={form.message} onChange={e => updateField('message', e.target.value)} rows={6} placeholder="Tell us how we can help..." />
                   {errors.message && <p className="text-xs text-red-500">{errors.message}</p>}
                 </div>
-                <Button type="submit" size="lg" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+                <Button type="submit" size="lg" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
                   <Send className="mr-2 h-4 w-4" />Send Message
                 </Button>
                 <p className="text-xs text-gray-400 mt-2">Clicking send will open your email app (e.g. Gmail) with a pre-filled message.</p>
@@ -118,10 +118,10 @@ export default function ContactPage() {
                 const Icon = c.icon;
                 return (
                   <div key={c.label} className="flex items-start gap-4 p-4 rounded-xl border bg-white hover:shadow-md transition-shadow">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#16A34A]/10"><Icon className="h-5 w-5 text-[#16A34A]" /></div>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0EA5E9]/10"><Icon className="h-5 w-5 text-[#0EA5E9]" /></div>
                     <div>
                       <p className="text-sm font-medium text-gray-900">{c.label}</p>
-                      {c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-sm text-[#16A34A] hover:underline">{c.value}</a> : <p className="text-sm text-gray-600">{c.value}</p>}
+                      {c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-sm text-[#0EA5E9] hover:underline">{c.value}</a> : <p className="text-sm text-gray-600">{c.value}</p>}
                     </div>
                   </div>
                 );
@@ -129,9 +129,9 @@ export default function ContactPage() {
               <div className="rounded-xl border bg-gray-50 p-5 mt-8">
                 <h3 className="text-sm font-semibold mb-3">Quick Links</h3>
                 <div className="space-y-2">
-                  <button onClick={() => navigateTo('register-agent')} className="block w-full text-left text-sm text-[#16A34A] hover:underline py-1">Register as Agent &rarr;</button>
-                  <button onClick={() => navigateTo('careers')} className="block w-full text-left text-sm text-[#16A34A] hover:underline py-1">Browse Jobs &rarr;</button>
-                  <button onClick={() => navigateTo('services')} className="block w-full text-left text-sm text-[#16A34A] hover:underline py-1">View Services &rarr;</button>
+                  <button onClick={() => navigateTo('register-agent')} className="block w-full text-left text-sm text-[#0EA5E9] hover:underline py-1">Register as Agent &rarr;</button>
+                  <button onClick={() => navigateTo('careers')} className="block w-full text-left text-sm text-[#0EA5E9] hover:underline py-1">Browse Jobs &rarr;</button>
+                  <button onClick={() => navigateTo('services')} className="block w-full text-left text-sm text-[#0EA5E9] hover:underline py-1">View Services &rarr;</button>
                 </div>
               </div>
             </div>

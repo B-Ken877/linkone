@@ -41,7 +41,7 @@ export default function PublicFooter() {
 
   return (
     <footer
-      className="border-t border-[#16A34A15]"
+      className="border-t border-[#0EA5E915]"
       style={{ backgroundColor: '#0B1A2E' }}
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -49,17 +49,17 @@ export default function PublicFooter() {
           {/* Company Info */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-4 flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg green-gradient">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg sky-gradient">
                 <span
                   className="text-sm font-bold"
                   style={{ color: '#0B1A2E' }}
                 >
-                  GS
+                  L1
                 </span>
               </div>
               <div className="flex flex-col items-start">
-                <span className="text-[15px] font-bold tracking-wide text-white leading-tight">Gig</span>
-                <span className="text-[15px] font-bold tracking-wide leading-tight" style={{ color: '#16A34A' }}>Solutions</span>
+                <span className="text-[15px] font-bold tracking-wide text-white leading-tight">LinkOne</span>
+                <span className="text-[15px] font-bold tracking-wide leading-tight" style={{ color: '#0EA5E9' }}>CC</span>
               </div>
             </div>
             <p className="mb-6 max-w-xs text-sm leading-relaxed text-white/60">
@@ -73,7 +73,7 @@ export default function PublicFooter() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="transition-enterprise flex h-9 w-9 items-center justify-center rounded-lg border border-[#16A34A25] text-white/50 hover:border-[#16A34A] hover:text-[#16A34A]"
+                  className="transition-enterprise flex h-9 w-9 items-center justify-center rounded-lg border border-[#0EA5E925] text-white/50 hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -85,7 +85,7 @@ export default function PublicFooter() {
           <div>
             <h4
               className="mb-4 text-sm font-semibold tracking-wider uppercase"
-              style={{ color: '#16A34A' }}
+              style={{ color: '#0EA5E9' }}
             >
               Quick Links
             </h4>
@@ -94,7 +94,7 @@ export default function PublicFooter() {
                 <li key={link.page}>
                   <button
                     onClick={() => navigateTo(link.page)}
-                    className="transition-enterprise text-left text-sm text-white/60 hover:text-[#16A34A]"
+                    className="transition-enterprise text-left text-sm text-white/60 hover:text-[#0EA5E9]"
                   >
                     {link.label}
                   </button>
@@ -107,7 +107,7 @@ export default function PublicFooter() {
           <div>
             <h4
               className="mb-4 text-sm font-semibold tracking-wider uppercase"
-              style={{ color: '#16A34A' }}
+              style={{ color: '#0EA5E9' }}
             >
               Services
             </h4>
@@ -116,7 +116,7 @@ export default function PublicFooter() {
                 <li key={service}>
                   <button
                     onClick={() => navigateTo('services')}
-                    className="transition-enterprise text-left text-sm text-white/60 hover:text-[#16A34A]"
+                    className="transition-enterprise text-left text-sm text-white/60 hover:text-[#0EA5E9]"
                   >
                     {service}
                   </button>
@@ -129,13 +129,13 @@ export default function PublicFooter() {
           <div>
             <h4
               className="mb-4 text-sm font-semibold tracking-wider uppercase"
-              style={{ color: '#16A34A' }}
+              style={{ color: '#0EA5E9' }}
             >
               Contact Us
             </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-[#16A34A]" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-[#0EA5E9]" />
                 <span className="text-sm text-white/60">
                   Petion-ville,
                   <br />
@@ -143,12 +143,12 @@ export default function PublicFooter() {
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="size-4 shrink-0 text-[#16A34A]" />
+                <Mail className="size-4 shrink-0 text-[#0EA5E9]" />
                 <a
-                  href="mailto:contact.gigsolutions@gmail.com"
-                  className="transition-enterprise text-sm text-white/60 hover:text-[#16A34A]"
+                  href="mailto:contact@linkone.cc"
+                  className="transition-enterprise text-sm text-white/60 hover:text-[#0EA5E9]"
                 >
-                  contact.gigsolutions@gmail.com
+                  contact@linkone.cc
                 </a>
               </li>
             </ul>
@@ -156,15 +156,15 @@ export default function PublicFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-[#16A34A15] pt-8">
+        <div className="mt-12 border-t border-[#0EA5E915] pt-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-xs text-white/40">
-              &copy; {new Date().getFullYear()} Gig Solutions. All rights
+              &copy; {new Date().getFullYear()} LinkOne CC. All rights
               reserved.
             </p>
             <p className="text-xs text-white/40">
               Powered by{' '}
-              <span className="text-[#16A34A]">Gig Solutions</span>
+              <span className="text-[#0EA5E9]">LinkOne CC</span>
             </p>
           </div>
         </div>

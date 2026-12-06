@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
         message: 'A new ticket: "' + subject + '"',
         type: 'support_ticket',
         pushBody: 'New ticket from ' + (auth.userId || 'a user') + ': ' + subject,
-        pushUrl: 'https://gigsolutions.app/#tickets',
+        pushUrl: 'https://linkone.cc/#tickets',
       });
     }
 
@@ -117,7 +117,7 @@ export async function PUT(req: NextRequest) {
         message: 'Your ticket "' + ticket.subject + '" has been resolved.',
         type: 'support_ticket',
         pushBody: 'Your ticket has been resolved',
-        pushUrl: 'https://gigsolutions.app/#support',
+        pushUrl: 'https://linkone.cc/#support',
       });
     }
 

@@ -14,7 +14,7 @@ import { randomBytes, createHash } from 'crypto';
 //   6. Returns the full reset URL to the admin (who copies it and emails it
 //      to the agent manually).
 //
-// Returns: { url: 'https://gigsolutions.app/#reset-password?token=...',
+// Returns: { url: 'https://linkone.cc/#reset-password?token=...',
 //            expiresAt: ISO string }
 export async function POST(
   req: NextRequest,
@@ -74,7 +74,7 @@ export async function POST(
     });
 
     // Build the URL — uses the hash route so it works without a server roundtrip
-    const origin = req.headers.get('origin') || 'https://gigsolutions.app';
+    const origin = req.headers.get('origin') || 'https://linkone.cc';
     const url = `${origin}/#reset-password?token=${rawToken}`;
 
     return NextResponse.json({

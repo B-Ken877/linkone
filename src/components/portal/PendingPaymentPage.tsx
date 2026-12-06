@@ -28,17 +28,17 @@ export default function PendingPaymentPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#0B1A2E] px-4 py-16">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#16A34A]/10">
-          <CheckCircle2 className="h-8 w-8 text-[#16A34A]" />
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0EA5E9]/10">
+          <CheckCircle2 className="h-8 w-8 text-[#0EA5E9]" />
         </div>
         <h1 className="text-2xl font-bold text-white mb-3">No Payment Required</h1>
         <p className="text-sm text-white/60 mb-6 leading-relaxed">
-          Creating an account on Gig Solutions is completely free. You can browse jobs and apply
+          Creating an account on LinkOne CC is completely free. You can browse jobs and apply
           without any payment — just pass the per-job assessment.
         </p>
         <div className="rounded-xl border border-white/10 bg-white p-6 text-left">
           <div className="flex items-start gap-3">
-            <MessageCircle className="h-5 w-5 text-[#16A34A] shrink-0 mt-0.5" />
+            <MessageCircle className="h-5 w-5 text-[#0EA5E9] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-gray-900">Need help?</p>
               <p className="text-xs text-gray-500 mt-1">
@@ -48,7 +48,7 @@ export default function PendingPaymentPage() {
           </div>
         </div>
         <Button
-          className="mt-6 w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+          className="mt-6 w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
           onClick={() => navigateTo(currentUser ? (currentUser.role === 'admin' ? 'admin-dashboard' : 'agent-dashboard') : 'home')}
         >
           Go to Dashboard <ArrowRight className="h-4 w-4 ml-2" />

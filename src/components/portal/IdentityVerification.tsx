@@ -226,9 +226,9 @@ export default function IdentityVerification() {
 
       <div>
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[#16A34A]" /> Identity Verification
+          <ShieldCheck className="h-5 w-5 text-[#0EA5E9]" /> Identity Verification
         </h2>
-        <p className="text-sm text-gray-500 mt-1">Verify your identity to apply for jobs on Gig Solutions.</p>
+        <p className="text-sm text-gray-500 mt-1">Verify your identity to apply for jobs on LinkOne CC.</p>
       </div>
 
       <AnimatePresence mode="wait">
@@ -252,14 +252,14 @@ export default function IdentityVerification() {
                 )}
                 {status === 'verified' && (
                   <>
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-green-100">
-                      <CheckCircle2 className="h-8 w-8 text-green-600" />
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100">
+                      <CheckCircle2 className="h-8 w-8 text-sky-600" />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-2">Identity Verified ✓</h3>
                     <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
                       Your identity has been verified. You can now apply for any job on the platform.
                     </p>
-                    <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
+                    <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
                       Browse Jobs <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
                   </>
@@ -278,7 +278,7 @@ export default function IdentityVerification() {
                         <p className="text-xs text-red-700">{statusNotes}</p>
                       </div>
                     )}
-                    <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => { setStatus('unverified'); setStage('intro'); setPhotos({ front: null, back: null, selfie: null }); }}>
+                    <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => { setStatus('unverified'); setStage('intro'); setPhotos({ front: null, back: null, selfie: null }); }}>
                       Resubmit Verification
                     </Button>
                   </>
@@ -294,8 +294,8 @@ export default function IdentityVerification() {
             <Card>
               <CardContent className="p-8">
                 <div className="text-center mb-6">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#16A34A]/10">
-                    <ShieldCheck className="h-8 w-8 text-[#16A34A]" />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0EA5E9]/10">
+                    <ShieldCheck className="h-8 w-8 text-[#0EA5E9]" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">Verify Your Identity</h3>
                   <p className="text-sm text-gray-600 max-w-md mx-auto">
@@ -306,19 +306,19 @@ export default function IdentityVerification() {
 
                 <div className="space-y-3 max-w-md mx-auto mb-6">
                   <div className="flex items-start gap-3 p-3 rounded-lg bg-gray-50">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white text-sm font-bold">1</div>
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white text-sm font-bold">1</div>
                     <div><p className="text-sm font-medium text-gray-900">Select your document type</p><p className="text-xs text-gray-500">ID Card or Driver&apos;s License</p></div>
                   </div>
                   <div className="flex items-start gap-3 p-3 rounded-lg bg-gray-50">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white text-sm font-bold">2</div>
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white text-sm font-bold">2</div>
                     <div><p className="text-sm font-medium text-gray-900">Photo of the front of your ID</p><p className="text-xs text-gray-500">Use your camera to take a clear photo</p></div>
                   </div>
                   <div className="flex items-start gap-3 p-3 rounded-lg bg-gray-50">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white text-sm font-bold">3</div>
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white text-sm font-bold">3</div>
                     <div><p className="text-sm font-medium text-gray-900">Photo of the back of your ID</p><p className="text-xs text-gray-500">Flip the card over and take a photo</p></div>
                   </div>
                   <div className="flex items-start gap-3 p-3 rounded-lg bg-gray-50">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white text-sm font-bold">4</div>
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white text-sm font-bold">4</div>
                     <div><p className="text-sm font-medium text-gray-900">Selfie holding your ID</p><p className="text-xs text-gray-500">A photo of you holding your ID card next to your face</p></div>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export default function IdentityVerification() {
                 </div>
 
                 <div className="text-center">
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={() => setStage('select_type')}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={() => setStage('select_type')}>
                     Start Verification <ArrowRight className="h-4 w-4 ml-2" />
                   </Button>
                 </div>
@@ -349,20 +349,20 @@ export default function IdentityVerification() {
                 <p className="text-sm text-gray-600 text-center mb-6">Choose which document you&apos;ll use to verify your identity.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-6">
-                  <button onClick={() => setDocType('id_card')} className={`p-6 rounded-xl border-2 transition-all ${docType === 'id_card' ? 'border-[#16A34A] bg-[#16A34A]/5' : 'border-gray-200 hover:border-gray-300'}`}>
-                    <IdCard className={`h-10 w-10 mx-auto mb-3 ${docType === 'id_card' ? 'text-[#16A34A]' : 'text-gray-400'}`} />
+                  <button onClick={() => setDocType('id_card')} className={`p-6 rounded-xl border-2 transition-all ${docType === 'id_card' ? 'border-[#0EA5E9] bg-[#0EA5E9]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                    <IdCard className={`h-10 w-10 mx-auto mb-3 ${docType === 'id_card' ? 'text-[#0EA5E9]' : 'text-gray-400'}`} />
                     <p className="text-sm font-semibold text-gray-900">ID Card</p>
                     <p className="text-xs text-gray-500 mt-1">National ID card</p>
                   </button>
-                  <button onClick={() => setDocType('drivers_license')} className={`p-6 rounded-xl border-2 transition-all ${docType === 'drivers_license' ? 'border-[#16A34A] bg-[#16A34A]/5' : 'border-gray-200 hover:border-gray-300'}`}>
-                    <CreditCard className={`h-10 w-10 mx-auto mb-3 ${docType === 'drivers_license' ? 'text-[#16A34A]' : 'text-gray-400'}`} />
+                  <button onClick={() => setDocType('drivers_license')} className={`p-6 rounded-xl border-2 transition-all ${docType === 'drivers_license' ? 'border-[#0EA5E9] bg-[#0EA5E9]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                    <CreditCard className={`h-10 w-10 mx-auto mb-3 ${docType === 'drivers_license' ? 'text-[#0EA5E9]' : 'text-gray-400'}`} />
                     <p className="text-sm font-semibold text-gray-900">Driver&apos;s License</p>
                     <p className="text-xs text-gray-500 mt-1">Valid driver&apos;s license</p>
                   </button>
                 </div>
 
                 <div className="text-center">
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={() => startCapture('front')}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={() => startCapture('front')}>
                     Continue <ArrowRight className="h-4 w-4 ml-2" />
                   </Button>
                 </div>
@@ -418,7 +418,7 @@ export default function IdentityVerification() {
                 <canvas ref={canvasRef} className="hidden" />
 
                 <div className="flex items-center justify-center gap-3">
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={capturePhoto} disabled={!streamReady}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={capturePhoto} disabled={!streamReady}>
                     <Camera className="h-4 w-4 mr-2" /> Take Photo
                   </Button>
                 </div>
@@ -464,7 +464,7 @@ export default function IdentityVerification() {
                 )}
 
                 <div className="text-center">
-                  <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={handleSubmit}>
+                  <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={handleSubmit}>
                     <Upload className="h-4 w-4 mr-2" /> Submit Verification
                   </Button>
                 </div>
@@ -478,7 +478,7 @@ export default function IdentityVerification() {
           <motion.div key="uploading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <Card>
               <CardContent className="p-8 text-center">
-                <Loader2 className="h-10 w-10 animate-spin text-[#16A34A] mx-auto mb-4" />
+                <Loader2 className="h-10 w-10 animate-spin text-[#0EA5E9] mx-auto mb-4" />
                 <h3 className="text-lg font-bold text-gray-900 mb-1">Uploading...</h3>
                 <p className="text-sm text-gray-500">Submitting your verification photos. Please don&apos;t close this page.</p>
               </CardContent>
@@ -491,14 +491,14 @@ export default function IdentityVerification() {
           <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <Card>
               <CardContent className="p-8 text-center">
-                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.1 }} className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#16A34A]/10">
-                  <CheckCircle2 className="h-12 w-12 text-[#16A34A]" />
+                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.1 }} className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#0EA5E9]/10">
+                  <CheckCircle2 className="h-12 w-12 text-[#0EA5E9]" />
                 </motion.div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">Verification Submitted!</h3>
                 <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
                   Thank you for submitting your ID verification. Our team will review it and notify you within 1-2 business days.
                 </p>
-                <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 px-8" onClick={() => navigateTo('agent-dashboard' as never)}>
+                <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 px-8" onClick={() => navigateTo('agent-dashboard' as never)}>
                   Back to Dashboard
                 </Button>
               </CardContent>

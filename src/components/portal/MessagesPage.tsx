@@ -129,7 +129,7 @@ const ROLE_LABELS: Record<string, string> = {
 const ROLE_COLORS: Record<string, string> = {
   admin: 'bg-purple-100 text-purple-700',
   client: 'bg-teal-100 text-teal-700',
-  agent: 'bg-green-100 text-green-700',
+  agent: 'bg-sky-100 text-sky-700',
   payment_taker: 'bg-amber-100 text-amber-700',
 };
 
@@ -227,10 +227,10 @@ function getInitials(name: string): string {
     .slice(0, 2);
 }
 
-// Admin users are displayed as the company name "Gig Solutions" across the
+// Admin users are displayed as the company name "LinkOne CC" across the
 // messaging UI, and their profile picture/name are NOT clickable (no profile
 // modal is opened for admin conversations).
-const ADMIN_DISPLAY_NAME = 'Gig Solutions';
+const ADMIN_DISPLAY_NAME = 'LinkOne CC';
 
 function displayUserName(user: { name?: string | null; role?: string | null } | null | undefined): string {
   if (!user) return 'Unknown';
@@ -352,7 +352,7 @@ function NewConversationDialog({
       const q = search.toLowerCase();
       result = result.filter(
         (u) => {
-          // Search against the display name (company name for clients, "Gig Solutions" for admin) and email
+          // Search against the display name (company name for clients, "LinkOne CC" for admin) and email
           const dn = (u.role === 'admin' ? ADMIN_DISPLAY_NAME : (u.displayName || u.name || '')).toLowerCase();
           return dn.includes(q) || u.email.toLowerCase().includes(q);
         },
@@ -470,7 +470,7 @@ function NewConversationDialog({
                       onClick={(e) => { e.stopPropagation(); if (userCanViewProfile) onShowProfile?.(user.id); }}
                       disabled={!userCanViewProfile}
                       className={cn(
-                        'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40',
+                        'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40',
                         userCanViewProfile ? 'cursor-pointer' : 'cursor-default',
                       )}
                       title={userCanViewProfile ? 'View full profile' : undefined}
@@ -494,7 +494,7 @@ function NewConversationDialog({
                           <button
                             type="button"
                             onClick={(e) => { e.stopPropagation(); onShowProfile?.(user.id); }}
-                            className="truncate text-sm font-medium text-gray-900 hover:text-[#16A34A] hover:underline cursor-pointer"
+                            className="truncate text-sm font-medium text-gray-900 hover:text-[#0EA5E9] hover:underline cursor-pointer"
                             title="View full profile"
                           >
                             {userDisplayName}
@@ -682,7 +682,7 @@ function MessageBubble({ message, isOwn, otherUser, onShowProfile, onEdit, onDel
           onClick={() => { if (canViewProfile(otherUser)) onShowProfile?.((otherUser as any).id); }}
           disabled={!canViewProfile(otherUser)}
           className={cn(
-            'relative mt-auto shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40',
+            'relative mt-auto shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40',
             canViewProfile(otherUser) ? 'cursor-pointer' : 'cursor-default',
           )}
           title={canViewProfile(otherUser) ? 'View full profile' : undefined}
@@ -721,7 +721,7 @@ function MessageBubble({ message, isOwn, otherUser, onShowProfile, onEdit, onDel
 
         {/* ─── Edit mode ─── */}
         {isEditing ? (
-          <div className={cn('rounded-2xl border-2 p-2', isOwn ? 'border-green-400 bg-white' : 'border-gray-300 bg-white')}>
+          <div className={cn('rounded-2xl border-2 p-2', isOwn ? 'border-sky-400 bg-white' : 'border-gray-300 bg-white')}>
             <textarea
               ref={editTextareaRef}
               value={editValue}
@@ -754,7 +754,7 @@ function MessageBubble({ message, isOwn, otherUser, onShowProfile, onEdit, onDel
                   type="button"
                   onClick={saveEdit}
                   disabled={editLoading || !editValue.trim() || editValue.trim() === message.content}
-                  className="h-7 w-7 inline-flex items-center justify-center rounded-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="h-7 w-7 inline-flex items-center justify-center rounded-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 disabled:opacity-40 disabled:cursor-not-allowed"
                   title="Save (Enter)"
                 >
                   {editLoading ? <span className="h-3 w-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Check className="h-3.5 w-3.5" />}
@@ -769,7 +769,7 @@ function MessageBubble({ message, isOwn, otherUser, onShowProfile, onEdit, onDel
               className={cn(
                 'rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words',
                 isOwn
-                  ? 'rounded-br-md bg-green-500 text-white'
+                  ? 'rounded-br-md bg-sky-500 text-white'
                   : 'rounded-bl-md bg-gray-100 text-gray-900',
                 isDeleted && 'italic bg-gray-50 text-gray-400 !bg-gray-50',
               )}
@@ -796,7 +796,7 @@ function MessageBubble({ message, isOwn, otherUser, onShowProfile, onEdit, onDel
                 <span className="italic text-[10px] text-gray-400">· edited</span>
               )}
               {isOwn && message.isRead && !isDeleted && (
-                <span className="text-green-500 ml-0.5">✓✓</span>
+                <span className="text-sky-500 ml-0.5">✓✓</span>
               )}
 
               {/* ─── Inline action buttons (always visible for own non-deleted messages) ─── */}
@@ -952,7 +952,7 @@ function ConversationItem({
       className={cn(
         'flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors cursor-pointer',
         isActive
-          ? 'border-l-4 border-green-500 bg-green-50'
+          ? 'border-l-4 border-sky-500 bg-sky-50'
           : 'border-l-4 border-transparent hover:bg-gray-50',
       )}
     >
@@ -961,7 +961,7 @@ function ConversationItem({
         onClick={(e) => { e.stopPropagation(); if (canViewProfile(otherUser)) onShowProfile?.((otherUser as any).id); }}
         disabled={!canViewProfile(otherUser)}
         className={cn(
-          'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40',
+          'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40',
           canViewProfile(otherUser) ? 'cursor-pointer' : 'cursor-default',
         )}
         title={canViewProfile(otherUser) ? 'View full profile' : undefined}
@@ -973,7 +973,7 @@ function ConversationItem({
             className={cn(
               'text-sm font-semibold',
               isActive
-                ? 'bg-green-200 text-green-800'
+                ? 'bg-sky-200 text-sky-800'
                 : 'bg-gray-200 text-gray-600',
             )}
           >
@@ -993,18 +993,18 @@ function ConversationItem({
             <span
               className={cn(
                 'truncate text-sm font-semibold',
-                isActive ? 'text-green-900' : 'text-gray-900',
+                isActive ? 'text-sky-900' : 'text-gray-900',
               )}
             >
               {displayUserName(otherUser)}
             </span>
-            <RoleIcon className={cn('h-3 w-3 shrink-0', isActive ? 'text-green-600' : 'text-gray-400')} />
+            <RoleIcon className={cn('h-3 w-3 shrink-0', isActive ? 'text-sky-600' : 'text-gray-400')} />
           </div>
           {lastMessageAt && (
             <span
               className={cn(
                 'shrink-0 text-[11px]',
-                isActive ? 'text-green-600' : 'text-gray-400',
+                isActive ? 'text-sky-600' : 'text-gray-400',
               )}
             >
               {formatTimeAgo(lastMessageAt)}
@@ -1021,7 +1021,7 @@ function ConversationItem({
               : 'No messages yet'}
           </p>
           {unreadCount > 0 && (
-            <Badge className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-green-500 px-1.5 text-[10px] font-bold text-white">
+            <Badge className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-sky-500 px-1.5 text-[10px] font-bold text-white">
               {unreadCount > 99 ? '99+' : unreadCount}
             </Badge>
           )}
@@ -1408,7 +1408,7 @@ export default function MessagesPage() {
         {myRole !== 'agent' && (
           <Button
             onClick={() => setNewConvOpen(true)}
-            className="gap-2 bg-green-500 text-white hover:bg-green-600"
+            className="gap-2 bg-sky-500 text-white hover:bg-sky-600"
           >
             <Plus className="h-4 w-4" />
             <span className="hidden sm:inline">New Message</span>
@@ -1480,8 +1480,8 @@ export default function MessagesPage() {
           >
             {!activeConvId ? (
               <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-50">
-                  <MessageSquare className="h-8 w-8 text-green-400" />
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sky-50">
+                  <MessageSquare className="h-8 w-8 text-sky-400" />
                 </div>
                 <h3 className="text-base font-semibold text-gray-700">
                   Select a conversation
@@ -1509,7 +1509,7 @@ export default function MessagesPage() {
                     onClick={() => { if (canViewProfile(activeOtherUser)) setProfileUserId((activeOtherUser as any).id); }}
                     disabled={!canViewProfile(activeOtherUser)}
                     className={cn(
-                      'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40',
+                      'relative shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40',
                       canViewProfile(activeOtherUser) ? 'cursor-pointer' : 'cursor-default',
                     )}
                     title={canViewProfile(activeOtherUser) ? 'View full profile' : undefined}
@@ -1519,7 +1519,7 @@ export default function MessagesPage() {
                       {activeOtherUser?.avatar && (
                         <AvatarImage src={activeOtherUser.avatar} />
                       )}
-                      <AvatarFallback className="bg-green-100 text-green-700 text-sm font-semibold">
+                      <AvatarFallback className="bg-sky-100 text-sky-700 text-sm font-semibold">
                         {activeOtherUser ? getInitials(displayUserName(activeOtherUser)) : '?'}
                       </AvatarFallback>
                     </Avatar>
@@ -1540,7 +1540,7 @@ export default function MessagesPage() {
                       <button
                         type="button"
                         onClick={() => activeOtherUser && setProfileUserId((activeOtherUser as any).id)}
-                        className="truncate text-sm font-semibold text-gray-900 hover:text-[#16A34A] hover:underline cursor-pointer block w-full text-left"
+                        className="truncate text-sm font-semibold text-gray-900 hover:text-[#0EA5E9] hover:underline cursor-pointer block w-full text-left"
                         title="View full profile"
                       >
                         {displayUserName(activeOtherUser) || 'Conversation'}
@@ -1615,7 +1615,7 @@ export default function MessagesPage() {
                       type="submit"
                       size="icon"
                       disabled={!inputValue.trim() || sendingMessage}
-                      className="shrink-0 h-10 w-10 bg-green-500 text-white hover:bg-green-600 disabled:opacity-40"
+                      className="shrink-0 h-10 w-10 bg-sky-500 text-white hover:bg-sky-600 disabled:opacity-40"
                       aria-label="Send message"
                     >
                       <Send className="h-4 w-4" />

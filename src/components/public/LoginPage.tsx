@@ -116,7 +116,7 @@ export default function LoginPage() {
           <div className="mx-auto mb-4 flex items-center justify-center">
             <img
               src="/logo-wide.png"
-              alt="Gig Solutions"
+              alt="LinkOne CC"
               className="h-16 w-auto"
               style={{ objectFit: 'contain' }}
               onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }}
@@ -147,7 +147,7 @@ export default function LoginPage() {
               </div>
             )}
 
-            <Button type="submit" disabled={loading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 py-6 text-base font-semibold">
+            <Button type="submit" disabled={loading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 py-6 text-base font-semibold">
               {loading ? <><Loader2 className="mr-2 size-4 animate-spin" />Signing In...</> : 'Sign In'}
             </Button>
 
@@ -156,7 +156,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setForgotOpen(true)}
-                className="text-xs text-gray-500 hover:text-[#16A34A] hover:underline inline-flex items-center gap-1"
+                className="text-xs text-gray-500 hover:text-[#0EA5E9] hover:underline inline-flex items-center gap-1"
               >
                 <KeyRound className="h-3 w-3" />
                 Forgot password?
@@ -169,7 +169,7 @@ export default function LoginPage() {
             <p className="text-center text-sm text-gray-500 mb-3">Don&apos;t have an account?</p>
             <Button
               variant="outline"
-              className="w-full border-[#16A34A]/40 text-[#16A34A] hover:bg-[#16A34A]/10 font-semibold py-5"
+              className="w-full border-[#0EA5E9]/40 text-[#0EA5E9] hover:bg-[#0EA5E9]/10 font-semibold py-5"
               onClick={() => navigateTo('register-agent')}
             >
               <UserPlus className="h-4 w-4 mr-2" />
@@ -190,7 +190,7 @@ export default function LoginPage() {
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <KeyRound className="h-5 w-5 text-[#16A34A]" />
+                  <KeyRound className="h-5 w-5 text-[#0EA5E9]" />
                   Reset your password
                 </DialogTitle>
                 <DialogDescription>
@@ -216,7 +216,7 @@ export default function LoginPage() {
                 </div>
                 <DialogFooter className="gap-2 sm:gap-2">
                   <Button type="button" variant="outline" onClick={closeForgotModal} disabled={forgotLoading}>Cancel</Button>
-                  <Button type="submit" disabled={forgotLoading || !forgotEmail || !forgotEmail.includes('@')} className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+                  <Button type="submit" disabled={forgotLoading || !forgotEmail || !forgotEmail.includes('@')} className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
                     {forgotLoading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Submitting...</> : <>Submit Request</>}
                   </Button>
                 </DialogFooter>
@@ -226,7 +226,7 @@ export default function LoginPage() {
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#16A34A]" />
+                  <CheckCircle2 className="h-5 w-5 text-[#0EA5E9]" />
                   Request received
                 </DialogTitle>
                 <DialogDescription>
@@ -234,7 +234,7 @@ export default function LoginPage() {
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
-                <Button onClick={closeForgotModal} className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 w-full">Done</Button>
+                <Button onClick={closeForgotModal} className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 w-full">Done</Button>
               </DialogFooter>
             </>
           )}

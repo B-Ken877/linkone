@@ -189,14 +189,14 @@ export default function AdminPasswordResets() {
   };
 
   const verificationConfig: Record<string, { label: string; color: string; bg: string }> = {
-    verified: { label: 'Verified', color: 'text-green-700', bg: 'bg-green-100' },
+    verified: { label: 'Verified', color: 'text-sky-700', bg: 'bg-sky-100' },
     pending: { label: 'Pending', color: 'text-amber-700', bg: 'bg-amber-100' },
     rejected: { label: 'Rejected', color: 'text-red-700', bg: 'bg-red-100' },
     unverified: { label: 'Unverified', color: 'text-gray-700', bg: 'bg-gray-100' },
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
 
   if (error) {
@@ -271,7 +271,7 @@ export default function AdminPasswordResets() {
             onClick={() => setStatusFilter(t.value)}
             className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
               statusFilter === t.value
-                ? 'border-[#16A34A] text-[#16A34A]'
+                ? 'border-[#0EA5E9] text-[#0EA5E9]'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -305,7 +305,7 @@ export default function AdminPasswordResets() {
                   <div className="flex items-start gap-3">
                     <Avatar className="h-11 w-11 shrink-0">
                       {u?.avatar && <AvatarImage src={u.avatar} alt={u?.name || 'User'} />}
-                      <AvatarFallback className={u ? 'bg-[#16A34A] text-white' : 'bg-gray-300 text-gray-600'}>
+                      <AvatarFallback className={u ? 'bg-[#0EA5E9] text-white' : 'bg-gray-300 text-gray-600'}>
                         {(u?.name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -320,7 +320,7 @@ export default function AdminPasswordResets() {
                           <StatusIcon className="h-2.5 w-2.5 mr-0.5" />{sc.label}
                         </Badge>
                         {u && (
-                          <Badge variant="outline" className={`text-[9px] uppercase tracking-wide ${u.role === 'admin' ? 'border-purple-300 text-purple-700' : u.role === 'agent' ? 'border-green-300 text-green-700' : 'border-gray-300 text-gray-700'}`}>
+                          <Badge variant="outline" className={`text-[9px] uppercase tracking-wide ${u.role === 'admin' ? 'border-purple-300 text-purple-700' : u.role === 'agent' ? 'border-sky-300 text-sky-700' : 'border-gray-300 text-gray-700'}`}>
                             {u.role}
                           </Badge>
                         )}
@@ -348,7 +348,7 @@ export default function AdminPasswordResets() {
                         </div>
                         <div>
                           <p className="text-gray-500">Account Status</p>
-                          <p className={`font-medium mt-0.5 ${u.accountStatus === 'active' ? 'text-green-700' : 'text-amber-700'}`}>
+                          <p className={`font-medium mt-0.5 ${u.accountStatus === 'active' ? 'text-sky-700' : 'text-amber-700'}`}>
                             {u.isActive ? <UserCheck className="h-3 w-3 inline mr-1" /> : <UserX className="h-3 w-3 inline mr-1" />}
                             {u.accountStatus}
                           </p>
@@ -389,7 +389,7 @@ export default function AdminPasswordResets() {
                       <>
                         <Button
                           size="sm"
-                          className="flex-1 h-9 bg-[#16A34A] text-white hover:bg-[#16A34A]/90 text-xs"
+                          className="flex-1 h-9 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 text-xs"
                           onClick={() => handleGenerate(req)}
                           disabled={actionLoading && generatingFor === req.id}
                         >
@@ -442,7 +442,7 @@ export default function AdminPasswordResets() {
         <DialogContent className="sm:max-w-lg z-[200]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-[#16A34A]" />
+              <KeyRound className="h-5 w-5 text-[#0EA5E9]" />
               Reset link ready
             </DialogTitle>
             <DialogDescription>
@@ -469,7 +469,7 @@ export default function AdminPasswordResets() {
                   type="button"
                   size="sm"
                   onClick={handleCopy}
-                  className={copied ? 'bg-green-600 hover:bg-green-600 text-white' : 'bg-[#16A34A] text-white hover:bg-[#16A34A]/90'}
+                  className={copied ? 'bg-sky-600 hover:bg-sky-600 text-white' : 'bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90'}
                 >
                   {copied ? <><Check className="h-3.5 w-3.5 mr-1.5" />Copied!</> : <><Copy className="h-3.5 w-3.5 mr-1.5" />Copy</>}
                 </Button>
@@ -482,7 +482,7 @@ export default function AdminPasswordResets() {
                 <Mail className="h-3 w-3" />Suggested email template
               </p>
               <p className="text-xs text-amber-900 whitespace-pre-wrap leading-relaxed">
-                Hi {generatedLink?.userName?.split(' ')[0] || 'there'},{'\n\n'}You requested a password reset for your Gig Solutions account. Click the link below to set a new password:{'\n\n'}{generatedLink?.url}{'\n\n'}The link expires in 1 hour. If you didn't request this, you can safely ignore this email.{'\n\n'}— Gig Solutions Team
+                Hi {generatedLink?.userName?.split(' ')[0] || 'there'},{'\n\n'}You requested a password reset for your LinkOne CC account. Click the link below to set a new password:{'\n\n'}{generatedLink?.url}{'\n\n'}The link expires in 1 hour. If you didn't request this, you can safely ignore this email.{'\n\n'}— LinkOne CC Team
               </p>
               <Button
                 type="button"
@@ -490,7 +490,7 @@ export default function AdminPasswordResets() {
                 size="sm"
                 className="mt-2 h-7 text-xs text-amber-700 hover:bg-amber-100"
                 onClick={async () => {
-                  const text = `Hi ${generatedLink?.userName?.split(' ')[0] || 'there'},\n\nYou requested a password reset for your Gig Solutions account. Click the link below to set a new password:\n\n${generatedLink?.url}\n\nThe link expires in 1 hour. If you didn't request this, you can safely ignore this email.\n\n— Gig Solutions Team`;
+                  const text = `Hi ${generatedLink?.userName?.split(' ')[0] || 'there'},\n\nYou requested a password reset for your LinkOne CC account. Click the link below to set a new password:\n\n${generatedLink?.url}\n\nThe link expires in 1 hour. If you didn't request this, you can safely ignore this email.\n\n— LinkOne CC Team`;
                   try { await navigator.clipboard.writeText(text); addToast({ title: 'Email template copied', variant: 'success' }); } catch {}
                 }}
               >
@@ -506,7 +506,7 @@ export default function AdminPasswordResets() {
           </div>
 
           <DialogFooter>
-            <Button onClick={() => { setGeneratedLink(null); setCopied(false); }} className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 w-full">Done</Button>
+            <Button onClick={() => { setGeneratedLink(null); setCopied(false); }} className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 w-full">Done</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

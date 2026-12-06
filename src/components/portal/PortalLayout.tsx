@@ -156,7 +156,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
       )}>
         <div className="flex h-16 items-center gap-2 px-6 border-b border-white/10">
           <button onClick={() => navigateTo('home')} className="flex items-center gap-2">
-            <img src="/logo-wide.png" alt="Gig Solutions" className="h-8 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
+            <img src="/logo-wide.png" alt="LinkOne CC" className="h-8 w-auto" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo-wide-40.png'; }} />
           </button>
           <button className="ml-auto lg:hidden text-white/60" onClick={() => setSidebarOpen(false)}>
             <X className="h-5 w-5" />
@@ -174,7 +174,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
                   onClick={() => navigateTo(item.page)}
                   className={cn(
                     'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    active ? 'bg-[#16A34A] text-white shadow-sm' : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                    active ? 'bg-[#0EA5E9] text-white shadow-sm' : 'text-gray-300 hover:bg-white/5 hover:text-white'
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -187,8 +187,8 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 bg-[#0B1A2E]">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" />
-            <span>Gig Solutions</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+            <span>LinkOne CC</span>
             <span className="ml-auto px-2 py-0.5 rounded-full bg-white/10 text-[10px] uppercase tracking-wider">{role}</span>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
                 <button className="flex items-center gap-2 p-1 rounded-full hover:bg-white/10 transition-colors">
                   <Avatar className="h-8 w-8">
                     {currentUser?.avatar && <AvatarImage src={currentUser.avatar} alt={currentUser?.name || 'User'} />}
-                    <AvatarFallback className="bg-[#16A34A] text-white text-xs font-bold">
+                    <AvatarFallback className="bg-[#0EA5E9] text-white text-xs font-bold">
                       {(currentUser?.name || 'U').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>

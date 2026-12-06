@@ -180,7 +180,7 @@ export default function SupportPage() {
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-semibold text-gray-900 truncate">{chatTicket.subject}</h3>
             <div className="flex items-center gap-2">
-              <Badge className={cn('text-[10px] px-1.5 py-0', chatTicket.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500')}>
+              <Badge className={cn('text-[10px] px-1.5 py-0', chatTicket.status === 'open' ? 'bg-sky-100 text-sky-700' : 'bg-gray-100 text-gray-500')}>
                 {chatTicket.status === 'open' ? 'Open' : 'Closed'}
               </Badge>
               <span className="text-xs text-gray-400">Chatting with Support Agent</span>
@@ -212,14 +212,14 @@ export default function SupportPage() {
                   const isMe = m.senderId === currentUser?.id;
                   return (
                     <div key={m.id} className={cn('flex', isMe ? 'justify-end' : 'justify-start')}>
-                      <div className={cn('max-w-[75%] rounded-2xl px-4 py-2.5 text-sm', isMe ? 'bg-[#16A34A] text-white' : 'bg-gray-100 text-gray-800')}>
+                      <div className={cn('max-w-[75%] rounded-2xl px-4 py-2.5 text-sm', isMe ? 'bg-[#0EA5E9] text-white' : 'bg-gray-100 text-gray-800')}>
                         {!isMe && (
-                          <p className="text-[10px] font-semibold mb-0.5" style={{ color: '#16A34A' }}>
+                          <p className="text-[10px] font-semibold mb-0.5" style={{ color: '#0EA5E9' }}>
                             Support Agent
                           </p>
                         )}
                         <p className="whitespace-pre-wrap break-words">{m.content}</p>
-                        <p className={cn('text-[10px] mt-1', isMe ? 'text-green-100' : 'text-gray-400')}>
+                        <p className={cn('text-[10px] mt-1', isMe ? 'text-sky-100' : 'text-gray-400')}>
                           {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -238,13 +238,13 @@ export default function SupportPage() {
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }}}
                 placeholder="Type your message..."
                 rows={1}
-                className="flex-1 resize-none border-gray-200 text-sm min-h-[40px] h-10 focus:ring-2 focus:ring-green-500/30 focus:border-green-500"
+                className="flex-1 resize-none border-gray-200 text-sm min-h-[40px] h-10 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500"
                 disabled={chatTicket.status === 'closed'}
               />
               <Button
                 onClick={sendMessage}
                 disabled={!chatInput.trim() || sendingMsg || chatTicket.status === 'closed'}
-                className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 shrink-0 h-10 w-10 p-0"
+                className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 shrink-0 h-10 w-10 p-0"
               >
                 <Send className="h-4 w-4" />
               </Button>
@@ -257,7 +257,7 @@ export default function SupportPage() {
 
   // ========== TICKET LIST VIEW ==========
   if (loading) {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
 
   return (
@@ -267,21 +267,21 @@ export default function SupportPage() {
           <h2 className="text-2xl font-bold text-gray-900">Customer Support</h2>
           <p className="text-sm text-gray-500 mt-0.5">Open a ticket or chat with our support agent for help.</p>
         </div>
-        <Button onClick={() => setShowForm(!showForm)} className="gap-2 bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+        <Button onClick={() => setShowForm(!showForm)} className="gap-2 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">{showForm ? 'Cancel' : 'New Ticket'}</span>
         </Button>
       </div>
 
       {showForm && (
-        <Card className="border-green-200 bg-green-50/30">
+        <Card className="border-sky-200 bg-sky-50/30">
           <CardContent className="p-6 space-y-4">
             <h3 className="text-sm font-semibold">Create a Support Ticket</h3>
             <Input placeholder="Subject" value={subject} onChange={e => setSubject(e.target.value)} className="border-gray-200" />
             <Textarea placeholder="Describe your issue in detail..." value={description} onChange={e => setDescription(e.target.value)} rows={4} className="border-gray-200 resize-none" />
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setShowForm(false)}>Cancel</Button>
-              <Button onClick={handleSubmit} disabled={!subject.trim() || !description.trim() || submitting} className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 gap-2">
+              <Button onClick={handleSubmit} disabled={!subject.trim() || !description.trim() || submitting} className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 gap-2">
                 <Send className="h-4 w-4" />{submitting ? 'Submitting...' : 'Submit Ticket'}
               </Button>
             </div>
@@ -295,7 +295,7 @@ export default function SupportPage() {
           className={cn(
             'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
             activeTab === 'open'
-              ? 'bg-green-600 text-white'
+              ? 'bg-sky-600 text-white'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
           )}
         >
@@ -317,7 +317,7 @@ export default function SupportPage() {
       <Card>
         <CardContent className="p-5">
           <div className="flex items-center gap-2 mb-4">
-            <Headphones className="h-5 w-5 text-green-600" />
+            <Headphones className="h-5 w-5 text-sky-600" />
             <h3 className="text-sm font-semibold">Your Tickets</h3>
           </div>
 
@@ -337,7 +337,7 @@ export default function SupportPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h4 className="text-sm font-semibold text-gray-900">{ticket.subject}</h4>
-                        <Badge className={cn('text-[10px] px-1.5 py-0', ticket.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500')}>
+                        <Badge className={cn('text-[10px] px-1.5 py-0', ticket.status === 'open' ? 'bg-sky-100 text-sky-700' : 'bg-gray-100 text-gray-500')}>
                           {ticket.status === 'open' ? <><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Open</> : <><XCircle className="h-2.5 w-2.5 mr-0.5" />Closed</>}
                         </Badge>
                       </div>
@@ -346,7 +346,7 @@ export default function SupportPage() {
                         <Clock className="h-3 w-3" />{new Date(ticket.createdAt).toLocaleDateString()} at {new Date(ticket.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </div>
                     </div>
-                    <Button size="sm" onClick={() => openChat(ticket)} className="shrink-0 h-8 text-xs bg-green-600 text-white hover:bg-green-700 gap-1">
+                    <Button size="sm" onClick={() => openChat(ticket)} className="shrink-0 h-8 text-xs bg-sky-600 text-white hover:bg-sky-700 gap-1">
                       <MessageCircle className="h-3 w-3" />Chat
                     </Button>
                   </div>

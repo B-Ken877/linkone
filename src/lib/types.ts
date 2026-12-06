@@ -1,4 +1,4 @@
-// Types aligned with the new Gig Solutions philosophy (video assessments).
+// Types aligned with the new LinkOne CC philosophy (video assessments).
 
 export type PageType =
   | 'home' | 'services' | 'careers' | 'about' | 'contact' | 'academy'

@@ -185,7 +185,7 @@ export default function AdminInterviews() {
 
   const statusConfig: Record<string, { label: string; color: string; bg: string; icon: any }> = {
     scheduled: { label: 'Scheduled', color: 'text-blue-700', bg: 'bg-blue-100', icon: Calendar },
-    completed: { label: 'Completed', color: 'text-green-700', bg: 'bg-green-100', icon: CheckCircle2 },
+    completed: { label: 'Completed', color: 'text-sky-700', bg: 'bg-sky-100', icon: CheckCircle2 },
     cancelled: { label: 'Cancelled', color: 'text-red-700', bg: 'bg-red-100', icon: XCircle },
   };
 
@@ -197,7 +197,7 @@ export default function AdminInterviews() {
   ];
 
   if (loading) {
-    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   }
 
   if (error) {
@@ -232,10 +232,10 @@ export default function AdminInterviews() {
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0"><CheckCircle2 className="h-4 w-4 text-green-600" /></div>
+            <div className="h-8 w-8 rounded-lg bg-sky-50 flex items-center justify-center shrink-0"><CheckCircle2 className="h-4 w-4 text-sky-600" /></div>
             <div className="min-w-0">
               <p className="text-[10px] text-gray-500 uppercase tracking-wider">Completed</p>
-              <p className="text-xl font-bold leading-tight text-green-600">{stats.completed}</p>
+              <p className="text-xl font-bold leading-tight text-sky-600">{stats.completed}</p>
             </div>
           </div>
         </CardContent></Card>
@@ -267,7 +267,7 @@ export default function AdminInterviews() {
             onClick={() => setStatusFilter(t.value)}
             className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
               statusFilter === t.value
-                ? 'border-[#16A34A] text-[#16A34A]'
+                ? 'border-[#0EA5E9] text-[#0EA5E9]'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -301,7 +301,7 @@ export default function AdminInterviews() {
                   <div className="flex items-center gap-3">
                     <Avatar className="h-11 w-11 shrink-0">
                       {interview.agent?.avatar && <AvatarImage src={interview.agent.avatar} alt={interview.agent?.name || 'Agent'} />}
-                      <AvatarFallback className="bg-[#16A34A] text-white text-xs font-bold">
+                      <AvatarFallback className="bg-[#0EA5E9] text-white text-xs font-bold">
                         {(interview.agent?.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -309,7 +309,7 @@ export default function AdminInterviews() {
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           onClick={() => setDetailsInterview(interview)}
-                          className="font-semibold text-gray-900 hover:text-[#16A34A] transition-colors text-left truncate"
+                          className="font-semibold text-gray-900 hover:text-[#0EA5E9] transition-colors text-left truncate"
                           title="View interview details"
                         >
                           {interview.agent?.name || 'Unknown Agent'}
@@ -331,7 +331,7 @@ export default function AdminInterviews() {
                       <p className="text-sm font-semibold text-gray-900">{formatInterviewDate(interview.scheduledAt).split(',')[0]}</p>
                       <p className="text-xs text-gray-500">{formatInterviewTime(interview.scheduledAt)}</p>
                       {isUpcoming && (
-                        <p className="text-[10px] text-[#16A34A] font-medium mt-0.5">{formatRelative(interview.scheduledAt)}</p>
+                        <p className="text-[10px] text-[#0EA5E9] font-medium mt-0.5">{formatRelative(interview.scheduledAt)}</p>
                       )}
                     </div>
                   </div>
@@ -340,7 +340,7 @@ export default function AdminInterviews() {
                   <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100">
                     {interview.status === 'scheduled' && (
                       <>
-                        <Button size="sm" className="flex-1 h-9 bg-[#16A34A] text-white hover:bg-[#16A34A]/90 text-xs" onClick={() => setCompleteConfirm(interview)}>
+                        <Button size="sm" className="flex-1 h-9 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 text-xs" onClick={() => setCompleteConfirm(interview)}>
                           <CheckCircle2 className="h-3.5 w-3.5 mr-1.5 shrink-0" />
                           <span className="truncate">Mark Completed</span>
                         </Button>
@@ -378,7 +378,7 @@ export default function AdminInterviews() {
               <div className="flex items-center gap-3">
                 <Avatar className="h-12 w-12 shrink-0">
                   {detailsInterview.agent?.avatar && <AvatarImage src={detailsInterview.agent.avatar} alt={detailsInterview.agent?.name || 'Agent'} />}
-                  <AvatarFallback className="bg-[#16A34A] text-white text-sm font-bold">
+                  <AvatarFallback className="bg-[#0EA5E9] text-white text-sm font-bold">
                     {(detailsInterview.agent?.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -419,7 +419,7 @@ export default function AdminInterviews() {
                   <h4 className="text-xs font-semibold text-gray-900 mb-1 flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-gray-500" />Location / Meeting Link</h4>
                   <div className="p-2 rounded-md bg-gray-50 border text-xs">
                     {detailsInterview.location.startsWith('http') ? (
-                      <a href={detailsInterview.location} target="_blank" rel="noopener noreferrer" className="text-[#16A34A] hover:underline break-all inline-flex items-center gap-1">
+                      <a href={detailsInterview.location} target="_blank" rel="noopener noreferrer" className="text-[#0EA5E9] hover:underline break-all inline-flex items-center gap-1">
                         {detailsInterview.location} <ExternalLink className="h-3 w-3 shrink-0" />
                       </a>
                     ) : (
@@ -454,7 +454,7 @@ export default function AdminInterviews() {
               {/* Action buttons in modal */}
               {detailsInterview.status === 'scheduled' && (
                 <div className="flex gap-2 pt-2 border-t">
-                  <Button size="sm" className="flex-1 bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => setCompleteConfirm(detailsInterview)}>
+                  <Button size="sm" className="flex-1 bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => setCompleteConfirm(detailsInterview)}>
                     <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />Mark Completed
                   </Button>
                   <Button size="sm" variant="outline" className="flex-1 text-red-600 border-red-300 hover:bg-red-50" onClick={() => setCancelConfirm(detailsInterview)}>
@@ -483,7 +483,7 @@ export default function AdminInterviews() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+              className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
               onClick={() => completeConfirm && handleMarkComplete(completeConfirm)}
               disabled={actionLoading}
             >

@@ -264,7 +264,7 @@ export default function AgentProfile() {
           <div className="relative">
             <Avatar className="h-24 w-24 border-2 border-gray-200">
               {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
-              <AvatarFallback className="bg-[#16A34A] text-white text-2xl font-bold">{initials}</AvatarFallback>
+              <AvatarFallback className="bg-[#0EA5E9] text-white text-2xl font-bold">{initials}</AvatarFallback>
             </Avatar>
             {myTopTier && (
               <span className="absolute -top-2 -right-2">
@@ -695,7 +695,7 @@ export default function AgentProfile() {
 
       {/* Reassurance banner */}
       <div className="flex items-start gap-2 text-xs text-gray-500 bg-gray-50 border border-gray-200 rounded-lg p-3">
-        <CheckCircle2 className="h-4 w-4 text-[#16A34A] mt-0.5 shrink-0" />
+        <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] mt-0.5 shrink-0" />
         <p>Each save button updates <strong>all</strong> your profile fields, not just the ones on the current tab. You will see a confirmation toast at the top of the screen when your changes are saved.</p>
       </div>
     </div>

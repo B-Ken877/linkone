@@ -7,7 +7,7 @@ const VAPID_PUBLIC = 'BAbJPGXO2vIp0YjM9XgrE4vSTnY7MgVELN1Pn5XNa5lLOPk6WiKFl24Z-p
 const VAPID_PRIVATE = 'LUklhHUnOxwfI7toqkqmIu7wTrMycA9TnXG2aAyc5Mk';
 
 webpush.setVapidDetails(
-  'mailto:contact.gigsolutions@gmail.com',
+  'mailto:contact@linkone.cc',
   VAPID_PUBLIC,
   VAPID_PRIVATE
 );

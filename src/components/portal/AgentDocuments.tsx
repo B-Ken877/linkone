@@ -32,8 +32,8 @@ function getDocTypeBadge(type: string) {
   const map: Record<string, string> = {
     Resume: 'bg-blue-100 text-blue-800',
     ID: 'bg-purple-100 text-purple-800',
-    Certificate: 'bg-emerald-100 text-emerald-800',
-    'Proof of Address': 'bg-green-100 text-green-800',
+    Certificate: 'bg-sky-100 text-sky-800',
+    'Proof of Address': 'bg-sky-100 text-sky-800',
     Contract: 'bg-gray-100 text-gray-800',
     Other: 'bg-gray-100 text-gray-600',
   };
@@ -89,7 +89,7 @@ export default function AgentDocuments() {
           agentId: agent.id,
           type: docType,
           fileName: fileName.trim(),
-          fileUrl: `https://gig-solutions.s3.amazonaws.com/documents/${agent.id}/${fileName.trim()}`,
+          fileUrl: `https://linkone-cc.s3.amazonaws.com/documents/${agent.id}/${fileName.trim()}`,
         }),
       });
       if (!res.ok) throw new Error('Upload failed');

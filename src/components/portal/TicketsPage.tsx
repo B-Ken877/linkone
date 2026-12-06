@@ -173,7 +173,7 @@ export default function TicketsPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center py-16">
-      <div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" />
+      <div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" />
     </div>
   );
 
@@ -204,7 +204,7 @@ export default function TicketsPage() {
             <Button
               size="sm"
               variant="outline"
-              className="text-green-600 border-green-200 hover:bg-green-50 gap-1"
+              className="text-sky-600 border-sky-200 hover:bg-sky-50 gap-1"
               onClick={() => reopenTicket(chatTicket.id)}
               disabled={actionLoading === chatTicket.id}
             >
@@ -243,12 +243,12 @@ export default function TicketsPage() {
                     : chatTicket.user?.name || 'User';
                   return (
                     <div key={m.id} className={cn('flex', isMe ? 'justify-end' : 'justify-start')}>
-                      <div className={cn('max-w-[75%] rounded-2xl px-4 py-2.5 text-sm', isMe ? 'bg-[#16A34A] text-white' : 'bg-gray-100 text-gray-800')}>
+                      <div className={cn('max-w-[75%] rounded-2xl px-4 py-2.5 text-sm', isMe ? 'bg-[#0EA5E9] text-white' : 'bg-gray-100 text-gray-800')}>
                         {!isMe && (
                           <p className="text-[10px] font-semibold mb-0.5 text-gray-500">{senderLabel}</p>
                         )}
                         <p className="whitespace-pre-wrap break-words">{m.content}</p>
-                        <p className={cn('text-[10px] mt-1', isMe ? 'text-green-100' : 'text-gray-400')}>
+                        <p className={cn('text-[10px] mt-1', isMe ? 'text-sky-100' : 'text-gray-400')}>
                           {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -268,13 +268,13 @@ export default function TicketsPage() {
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }}}
                 placeholder={chatTicket.status === 'closed' ? 'Reopen ticket to reply...' : 'Type your reply...'}
                 rows={1}
-                className="flex-1 resize-none border-gray-200 text-sm min-h-[40px] h-10 focus:ring-2 focus:ring-green-500/30 focus:border-green-500"
+                className="flex-1 resize-none border-gray-200 text-sm min-h-[40px] h-10 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500"
                 disabled={chatTicket.status === 'closed'}
               />
               <Button
                 onClick={sendMessage}
                 disabled={!chatInput.trim() || sendingMsg || chatTicket.status === 'closed'}
-                className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90 shrink-0 h-10 w-10 p-0"
+                className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 shrink-0 h-10 w-10 p-0"
               >
                 <Send className="h-4 w-4" />
               </Button>
@@ -302,7 +302,7 @@ export default function TicketsPage() {
           className={cn(
             'px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2',
             activeTab === 'open'
-              ? 'bg-green-600 text-white shadow-sm'
+              ? 'bg-sky-600 text-white shadow-sm'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
           )}
         >
@@ -343,7 +343,7 @@ export default function TicketsPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h4 className="text-sm font-semibold text-gray-900">{ticket.subject}</h4>
-                        <Badge className={cn('text-[10px] px-1.5 py-0', ticket.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500')}>
+                        <Badge className={cn('text-[10px] px-1.5 py-0', ticket.status === 'open' ? 'bg-sky-100 text-sky-700' : 'bg-gray-100 text-gray-500')}>
                           {ticket.status === 'open' ? <><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Open</> : <><XCircle className="h-2.5 w-2.5 mr-0.5" />Closed</>}
                         </Badge>
                       </div>
@@ -359,7 +359,7 @@ export default function TicketsPage() {
                       <Button
                         size="sm"
                         onClick={() => openChat(ticket)}
-                        className="h-8 text-xs bg-green-600 text-white hover:bg-green-700 gap-1"
+                        className="h-8 text-xs bg-sky-600 text-white hover:bg-sky-700 gap-1"
                       >
                         <MessageCircle className="h-3 w-3" />Chat
                       </Button>
@@ -378,7 +378,7 @@ export default function TicketsPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-8 text-xs text-green-600 border-green-200 hover:bg-green-50 gap-1"
+                          className="h-8 text-xs text-sky-600 border-sky-200 hover:bg-sky-50 gap-1"
                           onClick={() => reopenTicket(ticket.id)}
                           disabled={actionLoading === ticket.id}
                         >

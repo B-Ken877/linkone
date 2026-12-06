@@ -111,7 +111,7 @@ export function UserProfileModal({ userId, open, onClose }: UserProfileModalProp
             <div className="relative shrink-0">
               <Avatar className="h-12 w-12">
                 {profile?.avatar && <AvatarImage src={profile.avatar} alt={displayName} />}
-                <AvatarFallback className="bg-gradient-to-br from-[#16A34A] to-[#0B1A2E] text-white text-sm font-bold">
+                <AvatarFallback className="bg-gradient-to-br from-[#0EA5E9] to-[#0B1A2E] text-white text-sm font-bold">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -139,7 +139,7 @@ export function UserProfileModal({ userId, open, onClose }: UserProfileModalProp
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin h-6 w-6 border-2 border-[#16A34A] border-t-transparent rounded-full" />
+            <div className="animate-spin h-6 w-6 border-2 border-[#0EA5E9] border-t-transparent rounded-full" />
           </div>
         ) : !profile ? (
           <div className="py-8 text-center text-sm text-gray-500">Failed to load profile.</div>
@@ -161,7 +161,7 @@ export function UserProfileModal({ userId, open, onClose }: UserProfileModalProp
                   value={profile.isActive ? 'Yes' : 'No'}
                 />
                 {profile.role === 'agent' && profile.gigScore != null && (
-                  <Field label="Gig Score" value={`${profile.gigScore} pts`} />
+                  <Field label="Link Score" value={`${profile.gigScore} pts`} />
                 )}
               </div>
             </Section>
@@ -196,8 +196,8 @@ export function UserProfileModal({ userId, open, onClose }: UserProfileModalProp
                 <div className="flex items-center gap-3">
                   {profile.paid ? (
                     <>
-                      <div className="h-2 w-2 rounded-full bg-emerald-500" />
-                      <div className="text-sm font-medium text-emerald-700">Active</div>
+                      <div className="h-2 w-2 rounded-full bg-sky-500" />
+                      <div className="text-sm font-medium text-sky-700">Active</div>
                       {profile.paidUntil && (
                         <div className="text-xs text-gray-500 ml-auto">
                           until {new Date(profile.paidUntil).toLocaleDateString()}
@@ -281,7 +281,7 @@ function AgentProfileSection({ agent }: { agent: any }) {
           </div>
           <div className="flex flex-wrap gap-1">
             {skills.map((s: string, i: number) => (
-              <span key={i} className="px-2 py-0.5 text-xs bg-emerald-50 text-emerald-700 rounded-full">{s}</span>
+              <span key={i} className="px-2 py-0.5 text-xs bg-sky-50 text-sky-700 rounded-full">{s}</span>
             ))}
           </div>
         </div>
@@ -387,7 +387,7 @@ function ClientProfileSection({ client }: { client: any }) {
             href={client.companyLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#16A34A] hover:underline truncate"
+            className="text-[#0EA5E9] hover:underline truncate"
           >
             {client.companyLink}
           </a>
@@ -402,7 +402,7 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-4">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-[#16A34A]">{icon}</span>
+        <span className="text-[#0EA5E9]">{icon}</span>
         <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
       </div>
       {children}

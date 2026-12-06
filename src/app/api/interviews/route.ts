@@ -114,7 +114,7 @@ export async function POST(req: NextRequest) {
     content += `📅 Interview Date & Time: ${formattedTime}${timezone ? ` (${timezone})` : ''}\n`;
     if (location) content += `📍 Location: ${location}\n`;
     if (notes) content += `📝 Notes: ${notes}\n`;
-    content += `\nPlease reply to this message to confirm your attendance, or let us know if you need to reschedule. We look forward to speaking with you!\n\n— Gig Solutions Team`;
+    content += `\nPlease reply to this message to confirm your attendance, or let us know if you need to reschedule. We look forward to speaking with you!\n\n— LinkOne CC Team`;
 
     const message = await db.message.create({
       data: {

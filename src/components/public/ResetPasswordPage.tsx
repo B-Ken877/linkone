@@ -28,7 +28,7 @@ export default function ResetPasswordPage() {
   const [resetError, setResetError] = useState('');
 
   // Extract the token from the URL hash on mount.
-  // URL format: https://gigsolutions.app/#reset-password?token=abc123...
+  // URL format: https://linkone.cc/#reset-password?token=abc123...
   useEffect(() => {
     // The hash looks like: "reset-password?token=..."
     const hash = window.location.hash.replace(/^#/, '');
@@ -125,14 +125,14 @@ export default function ResetPasswordPage() {
       <main className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-16 bg-[#0B1A2E]">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="rounded-2xl border border-white/10 bg-white p-8 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-              <CheckCircle2 className="h-10 w-10 text-[#16A34A]" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sky-100">
+              <CheckCircle2 className="h-10 w-10 text-[#0EA5E9]" />
             </div>
             <h1 className="text-xl font-bold text-gray-900 mb-2">Password Reset</h1>
             <p className="text-sm text-gray-600 mb-6">
               Your password has been reset successfully. You can now log in with your new password.
             </p>
-            <Button onClick={() => navigateTo('login')} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 py-5">
+            <Button onClick={() => navigateTo('login')} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 py-5">
               Continue to Login <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           </div>
@@ -166,7 +166,7 @@ export default function ResetPasswordPage() {
     return (
       <main className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-16 bg-[#0B1A2E]">
         <div className="flex flex-col items-center gap-3 text-white">
-          <Loader2 className="h-8 w-8 animate-spin text-[#16A34A]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#0EA5E9]" />
           <p className="text-sm">Verifying reset link...</p>
         </div>
       </main>
@@ -185,12 +185,12 @@ export default function ResetPasswordPage() {
         </div>
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex items-center justify-center">
-            <div className="h-16 w-16 rounded-full bg-[#16A34A]/10 flex items-center justify-center">
-              <KeyRound className="h-8 w-8 text-[#16A34A]" />
+            <div className="h-16 w-16 rounded-full bg-[#0EA5E9]/10 flex items-center justify-center">
+              <KeyRound className="h-8 w-8 text-[#0EA5E9]" />
             </div>
           </div>
           <h1 className="text-xl font-bold text-white">Set your new password</h1>
-          <p className="mt-2 text-sm text-gray-300">Choose a new password for your Gig Solutions account.</p>
+          <p className="mt-2 text-sm text-gray-300">Choose a new password for your LinkOne CC account.</p>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white p-6 sm:p-8">
@@ -198,7 +198,7 @@ export default function ResetPasswordPage() {
           <div className="mb-6 p-3 rounded-lg bg-blue-50 border border-blue-200">
             <p className="text-xs text-blue-700 uppercase tracking-wider font-medium mb-2">Resetting password for</p>
             <div className="flex items-center gap-2">
-              <div className="h-9 w-9 rounded-full bg-[#16A34A] flex items-center justify-center text-white text-xs font-bold shrink-0">
+              <div className="h-9 w-9 rounded-full bg-[#0EA5E9] flex items-center justify-center text-white text-xs font-bold shrink-0">
                 {(verifyState.userName || 'U').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -256,7 +256,7 @@ export default function ResetPasswordPage() {
               </div>
             )}
 
-            <Button type="submit" disabled={resetState === 'submitting' || password.length < 6 || !confirmPassword} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 py-5 font-semibold">
+            <Button type="submit" disabled={resetState === 'submitting' || password.length < 6 || !confirmPassword} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 py-5 font-semibold">
               {resetState === 'submitting' ? <><Loader2 className="mr-2 size-4 animate-spin" />Resetting...</> : <>Reset Password <KeyRound className="h-4 w-4 ml-2" /></>}
             </Button>
           </form>

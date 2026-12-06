@@ -1,4 +1,4 @@
-# Gig Solutions — Full Project Reference
+# LinkOne CC — Full Project Reference
 
 > **Staffing Resource Management System (SRMS)** connecting call centers with remote agents across the Caribbean.
 
@@ -82,7 +82,7 @@ sleep 3 && curl -s -o /dev/null -w "%{http_code}" http://localhost:4001/
 | Framework | Next.js 16.2.9 (Turbopack) |
 | Language | TypeScript (strict errors ignored in build) |
 | Styling | Tailwind CSS 4 + shadcn/ui |
-| State | Zustand (persisted to localStorage as `gig-solutions-store`) |
+| State | Zustand (persisted to localStorage as `linkone-cc-store`) |
 | Database | SQLite via Prisma ORM (15 tables) |
 | Auth | Custom header-based (X-User-Id, X-User-Role) — NO JWT/session |
 | Notifications | In-app + Web Push (via `web-push` + service worker) |
@@ -249,8 +249,8 @@ All active users have password: **`Admin123!`**
 
 | Email | Role | Name | Notes |
 |-------|------|------|-------|
-| `admin@gigsolutions.com` | admin | Marcus Johnson | Full admin access |
-| `payments@gigsolutions.com` | payment_taker | Payment Taker | Handles payments + support tickets |
+| `admin@linkone.cc` | admin | Marcus Johnson | Full admin access |
+| `payments@linkone.cc` | payment_taker | Payment Taker | Handles payments + support tickets |
 | `migueltelus67@gmail.com` | client | Miguel Telus | Call center owner |
 | `techcall@test.com` | client | TechCall Inc | Has job posts & needs |
 | `cvoice@test.com` | client | Caribbean Voice | Active client |
@@ -363,7 +363,7 @@ All active users have password: **`Admin123!`**
 - `isRoleAllowed(page)` -> checks `ROLE_PAGE_MAP` for role-based access control
 - `syncFromHash()` -> reads URL hash on page load for shared link support
 - `logout()` -> clears user, navigates to `home`
-- Persisted to localStorage as `gig-solutions-store`
+- Persisted to localStorage as `linkone-cc-store`
 
 ### `src/lib/types.ts` — All TypeScript Types
 - `PageType`: union of all page names (including `support` and `tickets`)
@@ -431,7 +431,7 @@ All active users have password: **`Admin123!`**
 
 1. **Visual polish** — Responsive design review, image loading optimization, font rendering check
 2. **No server-side session validation** — Auth is purely header-based with no server-side verification
-3. **Recruiter user in DB** — `recruiter@gigsolutions.com` still exists (role no longer used)
+3. **Recruiter user in DB** — `recruiter@linkone.cc` still exists (role no longer used)
 4. **Support ticket [id] API route** — Ticket close is handled via PUT on `/api/support-tickets` (no separate [id] route)
 5. **Notification depth** — In-app notifications capped at 5 in dropdown, no "view all" page
 
@@ -465,7 +465,7 @@ sqlite3 /root/gig/db/custom.db "SELECT * FROM PaymentRequest ORDER BY createdAt 
 # Login
 curl -s -X POST http://localhost:4001/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@gigsolutions.com","password":"Admin123!"}'
+  -d '{"email":"admin@linkone.cc","password":"Admin123!"}'
 
 # Get call center needs (public, no auth)
 curl -s http://localhost:4001/api/call-center-needs

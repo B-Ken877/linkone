@@ -1,11 +1,11 @@
-// Service Worker for Gig Solutions Push Notifications + PWA shell
+// Service Worker for LinkOne CC Push Notifications + PWA shell
 
 const NOTIFICATION_ICON = '/notification-icon.png';     // 192x192 PNG
 const NOTIFICATION_BADGE = '/notification-badge.png';   // 72x72 monochrome PNG (Android status bar)
 
 // Bump on every behavior change so existing clients re-activate the SW.
 // v3: ensures push events fire for installed PWAs even when no client tab is open.
-const SW_CACHE = 'gig-sw-v4';
+const SW_CACHE = 'linkone-sw-v1';
 
 // --- Lifecycle --------------------------------------------------------------
 self.addEventListener('install', (event) => {
@@ -45,7 +45,7 @@ async function notifyClientsPlaySound() {
 }
 
 self.addEventListener('push', (event) => {
-  let data = { title: 'Gig Solutions', body: 'You have a new notification' };
+  let data = { title: 'LinkOne CC', body: 'You have a new notification' };
 
   if (event.data) {
     try {
@@ -70,7 +70,7 @@ self.addEventListener('push', (event) => {
     silent: false,
     // Tag groups related notifications so a flood of pushes doesn't pile
     // up in the user's system tray — newest rewrites oldest.
-    tag: data.tag || 'gig-solutions-default',
+    tag: data.tag || 'linkone-default',
     renotify: true,
     // Android-only: notification channel importance. Most browsers ignore
     // this, but Chrome on Android respects it for high-priority channels.
@@ -82,7 +82,7 @@ self.addEventListener('push', (event) => {
     await notifyClientsPlaySound();
     // Show the system notification. This is what makes the notification
     // appear in the mobile phone's notification tray / shade.
-    await self.registration.showNotification(data.title || 'Gig Solutions', options);
+    await self.registration.showNotification(data.title || 'LinkOne CC', options);
   })());
 });
 

@@ -100,7 +100,7 @@ export default function AdminProviders() {
     }
   };
 
-  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
 
   if (error) {
     return (
@@ -120,7 +120,7 @@ export default function AdminProviders() {
           <h2 className="text-lg font-semibold">Providers</h2>
           <p className="text-sm text-gray-500">Internal record of who gave us each job. Never shown to the public.</p>
         </div>
-        <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => { setForm(EMPTY); setEditingId(null); setOpen(true); }}>
+        <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => { setForm(EMPTY); setEditingId(null); setOpen(true); }}>
           <Plus className="h-4 w-4 mr-2" />Add Provider
         </Button>
       </div>
@@ -138,8 +138,8 @@ export default function AdminProviders() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-[#16A34A]/10 flex items-center justify-center">
-                      <User className="h-5 w-5 text-[#16A34A]" />
+                    <div className="h-10 w-10 rounded-lg bg-[#0EA5E9]/10 flex items-center justify-center">
+                      <User className="h-5 w-5 text-[#0EA5E9]" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900">{p.name}</h3>
@@ -186,7 +186,7 @@ export default function AdminProviders() {
               <Label>Notes</Label>
               <Textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} rows={3} placeholder="Private notes about this provider..." />
             </div>
-            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
               {loading ? 'Saving...' : editingId ? 'Save Changes' : 'Add Provider'}
             </Button>
           </div>

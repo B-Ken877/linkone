@@ -4,10 +4,10 @@ import { db } from '@/lib/db';
 // ──────────────────────────────────────────────────────────────────────────
 // Email system — every in-app notification ALSO sends an email via Resend.
 //
-// The sender address is "Gig Solutions Team <onboarding@resend.dev>" until the
-// gigsolutions.app domain is verified on Resend (requires DNS records —
+// The sender address is "LinkOne CC Team <onboarding@resend.dev>" until the
+// linkone.cc domain is verified on Resend (requires DNS records —
 // SPF/DKIM/DMARC). Once verified, change RESEND_FROM to
-// "Gig Solutions Team <noreply@gigsolutions.app>".
+// "LinkOne CC Team <noreply@linkone.cc>".
 //
 // All email sends are best-effort: if Resend is down or the API key is invalid,
 // the in-app notification + push still go through. Email failures are logged
@@ -17,7 +17,7 @@ import { db } from '@/lib/db';
 const RESEND_API_KEY = 're_513uq5aR' + '_ELs3Jemnqfuuwb9K3WAMgdDv';
 // Domain is verified on Resend (partially — sufficient for sending).
 // Uses "contact" instead of "noreply" so replies go to the contact inbox.
-const RESEND_FROM = 'Gig Solutions Team <contact@gigsolutions.app>';
+const RESEND_FROM = 'LinkOne CC Team <contact@linkone.cc>';
 
 // Lazy-init the Resend client (so we don't crash on import if the key isn't set)
 let _resend: Resend | null = null;
@@ -132,9 +132,9 @@ function emailWrapper(title: string, bodyHtml: string): string {
           <tr>
             <td style="background:#0B1A2E;padding:24px 32px;text-align:center;">
               <h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:600;letter-spacing:-0.5px;">
-                Gig Solutions
+                LinkOne CC
               </h1>
-              <p style="margin:4px 0 0;color:#4ADE80;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:500;">
+              <p style="margin:4px 0 0;color:#7DD3FC;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:500;">
                 Staffing Resource Management
               </p>
             </td>
@@ -149,10 +149,10 @@ function emailWrapper(title: string, bodyHtml: string): string {
           <tr>
             <td style="padding:24px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center;">
               <p style="margin:0;color:#6b7280;font-size:12px;line-height:1.5;">
-                You're receiving this email because you have a Gig Solutions account.
+                You're receiving this email because you have a LinkOne CC account.
               </p>
               <p style="margin:8px 0 0;color:#9ca3af;font-size:11px;">
-                © ${new Date().getFullYear()} Gig Solutions · <a href="https://gigsolutions.app" style="color:#9ca3af;text-decoration:underline;">gigsolutions.app</a>
+                © ${new Date().getFullYear()} LinkOne CC · <a href="https://linkone.cc" style="color:#9ca3af;text-decoration:underline;">linkone.cc</a>
               </p>
             </td>
           </tr>
@@ -169,9 +169,9 @@ function emailWrapper(title: string, bodyHtml: string): string {
 function ctaButton(label: string, url: string | undefined): string {
   if (!url) return '';
   // Convert relative URLs (e.g. "/#messages") to absolute URLs
-  const absoluteUrl = url.startsWith('http') ? url : `https://gigsolutions.app${url}`;
+  const absoluteUrl = url.startsWith('http') ? url : `https://linkone.cc${url}`;
   return `
-    <a href="${absoluteUrl}" style="display:inline-block;background:#16A34A;color:#ffffff;padding:12px 28px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;margin:16px 0;">
+    <a href="${absoluteUrl}" style="display:inline-block;background:#0EA5E9;color:#ffffff;padding:12px 28px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;margin:16px 0;">
       ${label}
     </a>
   `.trim();
@@ -179,8 +179,8 @@ function ctaButton(label: string, url: string | undefined): string {
 
 // Helper: convert a relative URL to absolute for plain-text email fallbacks
 function absUrl(url: string | undefined): string {
-  if (!url) return 'https://gigsolutions.app';
-  return url.startsWith('http') ? url : `https://gigsolutions.app${url}`;
+  if (!url) return 'https://linkone.cc';
+  return url.startsWith('http') ? url : `https://linkone.cc${url}`;
 }
 
 // ─── Templates ────────────────────────────────────────────────────────────
@@ -198,7 +198,7 @@ const templates: Record<string, (msg: MessageNotification) => EmailTemplate> = {
   job_post: (msg) => {
     const body = `
       <p style="margin:0 0 16px;">Hi ${msg.recipientName},</p>
-      <p style="margin:0 0 16px;">A new job has been posted on Gig Solutions:</p>
+      <p style="margin:0 0 16px;">A new job has been posted on LinkOne CC:</p>
       <p style="margin:0 0 8px;font-size:18px;font-weight:600;color:#0B1A2E;">${msg.title}</p>
       <p style="margin:0 0 24px;color:#4b5563;">${msg.body}</p>
       ${msg.url ? ctaButton(msg.urlLabel || 'View Job', msg.url) : ''}
@@ -231,7 +231,7 @@ const templates: Record<string, (msg: MessageNotification) => EmailTemplate> = {
     const body = `
       <p style="margin:0 0 16px;">Congratulations, ${msg.recipientName}!</p>
       <p style="margin:0 0 16px;">Your application has been approved and you've been hired:</p>
-      <p style="margin:0 0 8px;font-size:18px;font-weight:600;color:#16A34A;">${msg.title}</p>
+      <p style="margin:0 0 8px;font-size:18px;font-weight:600;color:#0EA5E9;">${msg.title}</p>
       <p style="margin:0 0 24px;color:#4b5563;">${msg.body}</p>
       ${msg.url ? ctaButton(msg.urlLabel || 'View Details', msg.url) : ''}
       <p style="margin:24px 0 0;color:#6b7280;font-size:13px;">Check your "My Work" tab for placement details, salary dates, and next steps.</p>
@@ -324,7 +324,7 @@ const templates: Record<string, (msg: MessageNotification) => EmailTemplate> = {
   id_verified: (msg) => {
     const body = `
       <p style="margin:0 0 16px;">Hi ${msg.recipientName},</p>
-      <p style="margin:0 0 16px;">Your identity has been verified! You can now apply for jobs on Gig Solutions.</p>
+      <p style="margin:0 0 16px;">Your identity has been verified! You can now apply for jobs on LinkOne CC.</p>
       <p style="margin:0 0 24px;color:#4b5563;">${msg.body}</p>
       ${msg.url ? ctaButton(msg.urlLabel || 'Browse Jobs', msg.url) : ''}
     `;
@@ -370,16 +370,16 @@ const templates: Record<string, (msg: MessageNotification) => EmailTemplate> = {
   welcome: (msg) => {
     const body = `
       <p style="margin:0 0 16px;">Hi ${msg.recipientName},</p>
-      <p style="margin:0 0 16px;">Welcome to Gig Solutions! We're excited to have you on board.</p>
+      <p style="margin:0 0 16px;">Welcome to LinkOne CC! We're excited to have you on board.</p>
       <p style="margin:0 0 16px;color:#4b5563;">To start applying for jobs and unlock all features of your account, you'll need to verify your identity. It's a quick process that only takes about 3 minutes.</p>
       <p style="margin:0 0 24px;color:#4b5563;">You'll need a valid ID (national ID card or driver's license) and your camera to take a few photos. Once verified, you'll be able to apply for all open positions.</p>
       ${msg.url ? ctaButton(msg.urlLabel || 'Verify Your Identity', msg.url) : ''}
       <p style="margin:24px 0 0;color:#6b7280;font-size:13px;">If you have any questions, feel free to reach out via the Messages tab once you're logged in. Our team is here to help!</p>
     `;
     return {
-      subject: `Welcome to Gig Solutions — Verify Your Identity`,
-      html: emailWrapper('Welcome to Gig Solutions', body),
-      text: `Hi ${msg.recipientName},\n\nWelcome to Gig Solutions! We're excited to have you on board.\n\nTo start applying for jobs and unlock all features of your account, you'll need to verify your identity. It's a quick process that only takes about 3 minutes.\n\nYou'll need a valid ID (national ID card or driver's license) and your camera to take a few photos. Once verified, you'll be able to apply for all open positions.\n\nVerify your identity at ${absUrl(msg.url)}\n\nIf you have any questions, feel free to reach out via the Messages tab once you're logged in. Our team is here to help!`,
+      subject: `Welcome to LinkOne CC — Verify Your Identity`,
+      html: emailWrapper('Welcome to LinkOne CC', body),
+      text: `Hi ${msg.recipientName},\n\nWelcome to LinkOne CC! We're excited to have you on board.\n\nTo start applying for jobs and unlock all features of your account, you'll need to verify your identity. It's a quick process that only takes about 3 minutes.\n\nYou'll need a valid ID (national ID card or driver's license) and your camera to take a few photos. Once verified, you'll be able to apply for all open positions.\n\nVerify your identity at ${absUrl(msg.url)}\n\nIf you have any questions, feel free to reach out via the Messages tab once you're logged in. Our team is here to help!`,
     };
   },
 

@@ -100,7 +100,7 @@ function UnauthorizedPage() {
         <ShieldAlert className="h-12 w-12 text-red-400 mx-auto mb-4" />
         <h2 className="text-xl font-bold text-gray-900 mb-2">Access Denied</h2>
         <p className="text-gray-500 text-sm mb-6">You don&apos;t have permission to view this page.</p>
-        <Button className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 font-semibold" onClick={() => navigateTo('home')}>Back to Home</Button>
+        <Button className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 font-semibold" onClick={() => navigateTo('home')}>Back to Home</Button>
       </CardContent></Card>
     </div>
   );
@@ -138,10 +138,10 @@ export default function Home() {
       page = (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0B1A2E] to-[#0B1A2E]/80 p-4">
           <Card className="w-full max-w-md"><CardContent className="p-8 text-center">
-            <LogIn className="h-12 w-12 text-[#16A34A] mx-auto mb-4" />
+            <LogIn className="h-12 w-12 text-[#0EA5E9] mx-auto mb-4" />
             <h2 className="text-xl font-bold text-gray-900 mb-2">Sign In Required</h2>
             <p className="text-gray-500 text-sm mb-6">You need to sign in to access this area.</p>
-            <Button className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90 font-semibold mb-3" onClick={() => navigateTo('login')}>Sign In</Button>
+            <Button className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90 font-semibold mb-3" onClick={() => navigateTo('login')}>Sign In</Button>
             <button onClick={() => navigateTo('home')} className="text-sm text-gray-400 hover:text-white transition-colors">← Back to Home</button>
           </CardContent></Card>
         </div>
@@ -156,7 +156,7 @@ export default function Home() {
               <div style={{background:'#1e293b',borderRadius:'12px',padding:'24px',maxWidth:'600px',border:'1px solid #ef4444'}}>
                 <h2 style={{color:'#ef4444',marginBottom:'12px'}}>Rendering Error</h2>
                 <pre style={{whiteSpace:'pre-wrap',wordBreak:'break-word',fontSize:'13px',color:'#fca5a5',margin:0}}>{portalError.replace(/</g, '&lt;')}</pre>
-                <button onClick={() => setPortalError(null)} style={{marginTop:'16px',padding:'8px 16px',background:'#16A34A',color:'white',border:'none',borderRadius:'6px',cursor:'pointer'}}>Dismiss</button>
+                <button onClick={() => setPortalError(null)} style={{marginTop:'16px',padding:'8px 16px',background:'#0EA5E9',color:'white',border:'none',borderRadius:'6px',cursor:'pointer'}}>Dismiss</button>
               </div>
             </div>
           )}

@@ -69,7 +69,7 @@ export default function AdminDashboard() {
     })();
   }, [currentUser]);
 
-  if (loading) return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-16"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
 
   if (error) {
     return (
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
   const cards = [
     { label: 'Active Jobs', value: stats?.activeJobs ?? 0, total: stats?.totalJobs, icon: Briefcase, color: 'text-blue-600', bg: 'bg-blue-50', page: 'admin-job-posts' as const },
     { label: 'Pending Applications', value: stats?.pendingApplications ?? 0, total: stats?.totalApplications, icon: ClipboardList, color: 'text-amber-600', bg: 'bg-amber-50', page: 'admin-placements' as const },
-    { label: 'Active Placements', value: stats?.activePlacements ?? 0, icon: TrendingUp, color: 'text-green-600', bg: 'bg-green-50', page: 'admin-placements' as const },
+    { label: 'Active Placements', value: stats?.activePlacements ?? 0, icon: TrendingUp, color: 'text-sky-600', bg: 'bg-sky-50', page: 'admin-placements' as const },
     { label: 'Active Agents', value: stats?.activeAgents ?? 0, total: stats?.totalAgents, icon: Users, color: 'text-purple-600', bg: 'bg-purple-50', page: 'admin-users' as const },
   ];
 
@@ -96,7 +96,7 @@ export default function AdminDashboard() {
     { label: 'Post a Job', desc: 'Create a new job posting', icon: Briefcase, color: 'text-blue-600', bg: 'bg-blue-50', page: 'admin-job-posts' as const },
     { label: 'Add Provider', desc: 'Record who gave us a job', icon: Network, color: 'text-purple-600', bg: 'bg-purple-50', page: 'admin-providers' as const },
     { label: 'Review Applications', desc: 'Hire or reject applicants', icon: ClipboardList, color: 'text-amber-600', bg: 'bg-amber-50', page: 'admin-placements' as const },
-    { label: 'Add Pay Date', desc: 'Schedule upcoming paydays', icon: CalendarClock, color: 'text-green-600', bg: 'bg-green-50', page: 'admin-salary-dates' as const },
+    { label: 'Add Pay Date', desc: 'Schedule upcoming paydays', icon: CalendarClock, color: 'text-sky-600', bg: 'bg-sky-50', page: 'admin-salary-dates' as const },
   ];
 
   return (
@@ -105,8 +105,8 @@ export default function AdminDashboard() {
       <div className="relative rounded-xl overflow-hidden shadow-2xl shadow-[#0B1A2E]/20">
           <div className="relative bg-gradient-to-br from-[#0B1A2E] via-[#0d2240] to-[#0f2d52] px-6 py-6 text-white overflow-hidden">
             {/* Decorative gradient orbs */}
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#16A34A]/15 rounded-full blur-3xl -mr-16 -mt-16" />
-            <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-[#16A34A]/8 rounded-full blur-2xl" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-[#0EA5E9]/15 rounded-full blur-3xl -mr-16 -mt-16" />
+            <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-[#0EA5E9]/8 rounded-full blur-2xl" />
             {/* Subtle grid pattern */}
             <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
@@ -114,20 +114,20 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-4 min-w-0">
                 {/* Avatar with gradient ring */}
                 <div className="relative shrink-0">
-                  <Avatar className="relative h-14 w-14 ring-2 ring-[#16A34A]/40 shadow-2xl">
+                  <Avatar className="relative h-14 w-14 ring-2 ring-[#0EA5E9]/40 shadow-2xl">
                     {currentUser?.avatar && <AvatarImage src={currentUser.avatar} alt={currentUser?.name || 'User'} />}
-                    <AvatarFallback className="bg-gradient-to-br from-[#16A34A] to-[#0F7B35] text-white text-lg font-bold">
+                    <AvatarFallback className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white text-lg font-bold">
                       {(currentUser?.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="absolute -bottom-0.5 -right-0.5 bg-[#16A34A] rounded-full p-1.5 ring-2 ring-[#0B1A2E] shadow-lg">
+                  <span className="absolute -bottom-0.5 -right-0.5 bg-[#0EA5E9] rounded-full p-1.5 ring-2 ring-[#0B1A2E] shadow-lg">
                     <ShieldCheck className="h-3.5 w-3.5 text-white" />
                   </span>
                 </div>
 
                 {/* Greeting + info */}
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-medium text-[#4ADE80] uppercase tracking-wider mb-0.5">
+                  <p className="text-[11px] font-medium text-[#7DD3FC] uppercase tracking-wider mb-0.5">
                     {(() => {
                       const hour = new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
                       const h = parseInt(hour);
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
                   </p>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-2xl font-bold tracking-tight">{currentUser?.name?.split(' ')[0]}</h2>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16A34A]/20 border border-[#16A34A]/30 text-[#4ADE80] text-[10px] font-semibold uppercase tracking-wide">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0EA5E9]/20 border border-[#0EA5E9]/30 text-[#7DD3FC] text-[10px] font-semibold uppercase tracking-wide">
                       <ShieldCheck className="h-2.5 w-2.5" /> Admin
                     </span>
                   </div>
@@ -155,7 +155,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="w-px h-8 bg-white/10" />
                   <div className="text-right">
-                    <p className="text-2xl font-bold text-[#4ADE80] leading-none">{stats.totalAgents}</p>
+                    <p className="text-2xl font-bold text-[#7DD3FC] leading-none">{stats.totalAgents}</p>
                     <p className="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">Agents</p>
                   </div>
                   <div className="w-px h-8 bg-white/10" />
@@ -220,7 +220,7 @@ export default function AdminDashboard() {
         <CardContent className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-[#16A34A]" />
+              <Clock className="h-5 w-5 text-[#0EA5E9]" />
               <h3 className="text-sm font-semibold">Recent Applications</h3>
             </div>
             <Button variant="outline" size="sm" onClick={() => navigateTo('admin-placements' as never)}>
@@ -236,7 +236,7 @@ export default function AdminDashboard() {
             <div className="space-y-2">
               {recentApps.map(app => (
                 <div key={app.id} className="flex items-center gap-3 p-3 border rounded-lg hover:shadow-sm transition-shadow">
-                  <div className="h-8 w-8 rounded-full bg-[#16A34A]/10 flex items-center justify-center text-xs font-bold text-[#16A34A]">
+                  <div className="h-8 w-8 rounded-full bg-[#0EA5E9]/10 flex items-center justify-center text-xs font-bold text-[#0EA5E9]">
                     {(app.agent?.name || 'A').split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -246,7 +246,7 @@ export default function AdminDashboard() {
                   <Badge variant="secondary" className={`text-[10px] uppercase ${
                     app.status === 'applied' ? 'bg-blue-100 text-blue-700' :
                     app.status === 'reviewed' ? 'bg-amber-100 text-amber-700' :
-                    app.status === 'hired' ? 'bg-green-100 text-green-700' :
+                    app.status === 'hired' ? 'bg-sky-100 text-sky-700' :
                     'bg-red-100 text-red-700'
                   }`}>{app.status}</Badge>
                 </div>

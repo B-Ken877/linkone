@@ -224,7 +224,7 @@ export const useAppStore = create<AppStore>()(
       ...createDataSlice(args[0]),
     }),
     {
-      name: 'gig-solutions-store',
+      name: 'linkone-cc-store',
       partialize: (state) => ({
         currentUser: state.currentUser,
         isAuthenticated: state.isAuthenticated,

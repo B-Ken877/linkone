@@ -51,7 +51,7 @@ export default function AgentMyWork() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" />
+        <div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -104,10 +104,10 @@ export default function AgentMyWork() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-500">Active Placements</p>
-                <p className="text-2xl font-bold mt-1 text-[#16A34A]">{activePlacements.length}</p>
+                <p className="text-2xl font-bold mt-1 text-[#0EA5E9]">{activePlacements.length}</p>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-green-50 flex items-center justify-center">
-                <Briefcase className="h-5 w-5 text-green-600" />
+              <div className="h-10 w-10 rounded-lg bg-sky-50 flex items-center justify-center">
+                <Briefcase className="h-5 w-5 text-sky-600" />
               </div>
             </div>
           </CardContent>
@@ -151,7 +151,7 @@ export default function AgentMyWork() {
         <CardContent className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Briefcase className="h-5 w-5 text-[#16A34A]" />
+              <Briefcase className="h-5 w-5 text-[#0EA5E9]" />
               <h3 className="text-sm font-semibold">Active Work</h3>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function AgentMyWork() {
               <Briefcase className="h-12 w-12 text-gray-300 mx-auto mb-3" />
               <p className="text-sm font-medium text-gray-700 mb-1">No active placements yet</p>
               <p className="text-xs text-gray-500 mb-4">Apply for jobs from your dashboard to get hired.</p>
-              <Button size="sm" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
+              <Button size="sm" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => navigateTo('agent-dashboard' as never)}>
                 Browse Jobs
               </Button>
             </div>
@@ -184,7 +184,7 @@ export default function AgentMyWork() {
                       )}
                       <div className="flex items-center gap-4 mt-2 text-xs">
                         {p.salary != null && (
-                          <span className="flex items-center gap-1 text-[#16A34A] font-semibold">
+                          <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold">
                             <DollarSign className="h-3 w-3" />${p.salary.toFixed(2)}/hr
                           </span>
                         )}
@@ -210,7 +210,7 @@ export default function AgentMyWork() {
       <Card>
         <CardContent className="p-5">
           <div className="flex items-center gap-2 mb-4">
-            <CalendarClock className="h-5 w-5 text-[#16A34A]" />
+            <CalendarClock className="h-5 w-5 text-[#0EA5E9]" />
             <h3 className="text-sm font-semibold">Upcoming Pay Schedule</h3>
           </div>
           {upcomingSalaries.length === 0 ? (
@@ -229,9 +229,9 @@ export default function AgentMyWork() {
                   <div className="space-y-2 ml-5">
                     {group.dates.slice(0, 3).map(s => (
                       <div key={s.id} className="flex items-center gap-3 p-2.5 border rounded-lg bg-white">
-                        <div className="h-10 w-10 rounded-lg bg-[#16A34A]/10 flex flex-col items-center justify-center shrink-0">
-                          <span className="text-[10px] font-bold text-[#16A34A] uppercase">{new Date(s.payDate).toLocaleDateString('en-US', { month: 'short' })}</span>
-                          <span className="text-sm font-bold text-[#16A34A]">{new Date(s.payDate).getDate()}</span>
+                        <div className="h-10 w-10 rounded-lg bg-[#0EA5E9]/10 flex flex-col items-center justify-center shrink-0">
+                          <span className="text-[10px] font-bold text-[#0EA5E9] uppercase">{new Date(s.payDate).toLocaleDateString('en-US', { month: 'short' })}</span>
+                          <span className="text-sm font-bold text-[#0EA5E9]">{new Date(s.payDate).getDate()}</span>
                         </div>
                         <div className="flex-1">
                           <p className="text-sm font-medium text-gray-900">

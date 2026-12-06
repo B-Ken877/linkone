@@ -196,8 +196,8 @@ export default function AdminJobPosts() {
   const handleShare = async (post: JobPost) => {
     const url = `${window.location.origin}/?job=${post.id}#careers`;
     const shareData = {
-      title: post.jobTitle + ' — Gig Solutions',
-      text: 'Check out this remote job: ' + post.jobTitle + ' at Gig Solutions',
+      title: post.jobTitle + ' — LinkOne CC',
+      text: 'Check out this remote job: ' + post.jobTitle + ' at LinkOne CC',
       url,
     };
     try {
@@ -236,7 +236,7 @@ export default function AdminJobPosts() {
     }
   };
 
-  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-green-500 border-t-transparent rounded-full" /></div>;
+  if (pageLoading) return <div className="flex items-center justify-center py-12"><div className="animate-spin h-8 w-8 border-2 border-sky-500 border-t-transparent rounded-full" /></div>;
   if (error) {
     return (
       <Card className="border-red-200 bg-red-50/50"><CardContent className="p-8 text-center">
@@ -255,7 +255,7 @@ export default function AdminJobPosts() {
           <h2 className="text-lg font-semibold">Job Posts</h2>
           <p className="text-sm text-gray-500">Create and manage job postings with video assessments.</p>
         </div>
-        <Button className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90" onClick={() => { setForm(EMPTY_FORM); setEditingId(null); setOpen(true); }}>
+        <Button className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90" onClick={() => { setForm(EMPTY_FORM); setEditingId(null); setOpen(true); }}>
           <Plus className="h-4 w-4 mr-2" />New Job Post
         </Button>
       </div>
@@ -280,7 +280,7 @@ export default function AdminJobPosts() {
                   <h3 className="font-semibold text-gray-900">{post.jobTitle}</h3>
                   <div className="flex items-center gap-3 mt-1.5 text-xs flex-wrap">
                     <span className="flex items-center gap-1 text-gray-500"><MapPin className="h-3 w-3" />{post.location || 'Remote'}</span>
-                    {post.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#16A34A] font-semibold"><DollarSign className="h-3 w-3" />{post.hourlyRate.toFixed(2)}/hr</span>}
+                    {post.hourlyRate > 0 && <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold"><DollarSign className="h-3 w-3" />{post.hourlyRate.toFixed(2)}/hr</span>}
                     <span className="flex items-center gap-1 text-gray-500"><Clock className="h-3 w-3" />{PAY_FREQ_TEXT[post.payFrequency] || 'Paid bi-weekly'}</span>
                     {(post as any).commission > 0 && <span className="flex items-center gap-1 text-purple-600 font-medium"><Network className="h-3 w-3" />Commission: {(post as any).commission}%</span>}
                     {/* Video assessment badge */}
@@ -309,12 +309,12 @@ export default function AdminJobPosts() {
 
                 <div className="flex flex-col gap-1 shrink-0">
                   <Button variant="ghost" size="sm" onClick={() => handleCopyLink(post)} title="Copy link">
-                    {copiedId === post.id ? <Check className="h-4 w-4 text-[#16A34A]" /> : <Copy className="h-4 w-4" />}
+                    {copiedId === post.id ? <Check className="h-4 w-4 text-[#0EA5E9]" /> : <Copy className="h-4 w-4" />}
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleShare(post)} title="Share"><Share2 className="h-4 w-4" /></Button>
                   <Button variant="ghost" size="sm" onClick={() => handleEdit(post)} title="Edit"><Edit3 className="h-4 w-4" /></Button>
                   <Button variant="ghost" size="sm" onClick={() => handleToggleActive(post)} title={post.isActive ? 'Deactivate' : 'Activate'}>
-                    <Eye className={`h-4 w-4 ${post.isActive ? 'text-[#16A34A]' : 'text-gray-400'}`} />
+                    <Eye className={`h-4 w-4 ${post.isActive ? 'text-[#0EA5E9]' : 'text-gray-400'}`} />
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleDelete(post.id)} className="text-gray-400 hover:text-red-500" title="Delete"><Trash2 className="h-4 w-4" /></Button>
                 </div>
@@ -471,7 +471,7 @@ export default function AdminJobPosts() {
               <Label htmlFor="isActive" className="text-sm font-normal cursor-pointer">Active (visible on career page)</Label>
             </div>
 
-            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#16A34A] text-white hover:bg-[#16A34A]/90">
+            <Button onClick={handleSave} disabled={loading} className="w-full bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90">
               {loading ? 'Saving...' : editingId ? 'Save Changes' : 'Post Job'}
             </Button>
           </div>

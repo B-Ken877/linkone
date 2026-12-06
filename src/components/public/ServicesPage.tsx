@@ -87,12 +87,12 @@ export default function ServicesPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
             <motion.span variants={fadeUp} transition={{ duration: 0.5 }}
-              className="mb-4 inline-block rounded-full bg-[#16A34A]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#16A34A]">
+              className="mb-4 inline-block rounded-full bg-[#0EA5E9]/20 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">
               Our Services
             </motion.span>
             <motion.h1 variants={fadeUp} transition={{ duration: 0.5 }}
               className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Remote Talent, <span className="text-[#16A34A]">Ready to Work</span>
+              Remote Talent, <span className="text-[#0EA5E9]">Ready to Work</span>
             </motion.h1>
             <motion.p variants={fadeUp} transition={{ duration: 0.5 }}
               className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
@@ -116,19 +116,19 @@ export default function ServicesPage() {
                   className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${isReversed ? 'lg:direction-rtl' : ''}`}>
                   <div className={isReversed ? 'lg:order-2' : ''}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#16A34A]/10">
-                        <Icon className="h-6 w-6 text-[#16A34A]" />
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0EA5E9]/10">
+                        <Icon className="h-6 w-6 text-[#0EA5E9]" />
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold">{service.title}</h3>
-                        <p className="text-sm text-[#16A34A] font-medium">{service.subtitle}</p>
+                        <p className="text-sm text-[#0EA5E9] font-medium">{service.subtitle}</p>
                       </div>
                     </div>
                     <p className="text-gray-600 leading-relaxed">{service.description}</p>
                     <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {service.highlights.map(h => (
                         <li key={h} className="flex items-center gap-2 text-sm text-gray-700">
-                          <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />{h}
+                          <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0" />{h}
                         </li>
                       ))}
                     </ul>
@@ -145,13 +145,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Why Gig Solutions */}
+      {/* Why LinkOne CC */}
       <section className="bg-gray-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#16A34A]">Why Us</motion.span>
+            <motion.span variants={fadeUp} className="mb-3 inline-block text-xs font-semibold tracking-wider uppercase text-[#0EA5E9]">Why Us</motion.span>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight sm:text-4xl">
-              A Different Kind of <span className="text-[#16A34A]">Platform</span>
+              A Different Kind of <span className="text-[#0EA5E9]">Platform</span>
             </motion.h2>
             <motion.p variants={fadeUp} className="mt-4 text-gray-500 max-w-2xl mx-auto">
               We connect skilled remote agents with real job opportunities — assessed, qualified, and ready to work.
@@ -163,8 +163,8 @@ export default function ServicesPage() {
               return (
                 <motion.div key={item.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
                   className="rounded-xl border bg-white p-6 text-center hover:shadow-lg transition-shadow">
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#16A34A]/10">
-                    <Icon className="h-6 w-6 text-[#16A34A]" />
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0EA5E9]/10">
+                    <Icon className="h-6 w-6 text-[#0EA5E9]" />
                   </div>
                   <h3 className="text-base font-semibold">{item.title}</h3>
                   <p className="mt-2 text-sm text-gray-500 leading-relaxed">{item.description}</p>
@@ -185,7 +185,7 @@ export default function ServicesPage() {
             Browse our open positions and apply with a quick assessment.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-[#16A34A] text-white hover:bg-[#16A34A]/90"
+            <Button size="lg" className="bg-[#0EA5E9] text-white hover:bg-[#0EA5E9]/90"
               onClick={() => navigateTo('careers')}>
               Browse Jobs <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

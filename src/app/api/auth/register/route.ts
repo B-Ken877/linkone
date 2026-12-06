@@ -72,10 +72,10 @@ export async function POST(req: NextRequest) {
     try {
       await createNotification({
         userId: user.id,
-        title: 'Welcome to Gig Solutions! Verify Your Identity',
-        message: 'Welcome to Gig Solutions! To start applying for jobs, please verify your identity. It only takes 3 minutes.',
+        title: 'Welcome to LinkOne CC! Verify Your Identity',
+        message: 'Welcome to LinkOne CC! To start applying for jobs, please verify your identity. It only takes 3 minutes.',
         type: 'welcome',
-        pushBody: 'Welcome to Gig Solutions! Please verify your identity to start applying for jobs.',
+        pushBody: 'Welcome to LinkOne CC! Please verify your identity to start applying for jobs.',
         pushUrl: '/#agent-verify-id',
       });
     } catch (notifErr) {
